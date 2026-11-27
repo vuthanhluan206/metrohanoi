@@ -1,0 +1,75 @@
+RewriteEngine On
+
+# Tài khoản
+RewriteRule ^api/v1/auth/register/?$ api/auth/register.php [END]
+RewriteRule ^api/v1/auth/login/?$ api/auth/login.php [END]
+RewriteRule ^api/v1/auth/logout/?$ api/auth/logout.php [END]
+
+# Hồ sơ: cùng URL /me, GET xem và PUT sửa
+RewriteCond %{REQUEST_METHOD} =PUT
+RewriteRule ^api/v1/me/?$ api/auth/update-profile.php [END]
+RewriteRule ^api/v1/me/?$ api/auth/profile.php [END]
+
+RewriteRule ^api/v1/me/change-password/?$ api/auth/change-password.php [END]
+
+# Tuyến, ga và loại vé
+RewriteRule ^api/v1/lines/?$ api/lines/list.php [END]
+RewriteRule ^api/v1/lines/([0-9]+)/stations/?$ api/stations/list.php?line_id=$1 [END]
+RewriteRule ^api/v1/ticket-types/?$ api/ticket-types/list.php [END]
+
+# Vé
+RewriteRule ^api/v1/tickets/buy/?$ api/tickets/buy.php [END]
+RewriteRule ^api/v1/tickets/active-qr/?$ api/tickets/active-qr.php [END]
+RewriteRule ^api/v1/tickets/([0-9]+)/?$ api/tickets/detail.php?id=$1 [END]
+RewriteRule ^api/v1/tickets/?$ api/tickets/list.php [END]
+
+# Ví
+RewriteRule ^api/v1/wallet/?$ api/wallet/balance.php [END]
+RewriteRule ^api/v1/wallet/top-up/?$ api/wallet/topup.php [END]
+RewriteRule ^api/v1/wallet/transactions/?$ api/wallet/transactions.php [END]
+# Quan tri ve va thong ke
+RewriteRule ^api/v1/admin/tickets/validate-qr/?$ api/admin/tickets/validate-qr.php [END]
+RewriteRule ^api/v1/admin/tickets/check-in/?$ api/admin/tickets/check-in.php [END]
+RewriteRule ^api/v1/admin/tickets/check-out/?$ api/admin/tickets/check-out.php [END]
+RewriteRule ^api/v1/admin/tickets/([0-9]+)/?$ api/admin/tickets/detail.php?route_id=$1 [END,QSA]
+RewriteRule ^api/v1/admin/tickets/?$ api/admin/tickets/list.php [END]
+RewriteRule ^api/v1/admin/reports/ticket-sales/?$ api/admin/reports/ticket-sales.php [END]
+
+# Chuyen tau: tach GET, POST va PATCH
+RewriteCond %{REQUEST_METHOD} =POST
+RewriteRule ^api/v1/admin/trips/?$ api/admin/trips/create.php [END]
+RewriteRule ^api/v1/admin/trips/?$ api/admin/trips/list.php [END]
+RewriteRule ^api/v1/admin/trips/([0-9]+)/status/?$ api/admin/trips/status.php?route_id=$1 [END,QSA]
+RewriteCond %{REQUEST_METHOD} =PATCH
+RewriteRule ^api/v1/admin/trips/([0-9]+)/?$ api/admin/trips/update.php?route_id=$1 [END,QSA]
+RewriteRule ^api/v1/admin/trips/([0-9]+)/?$ api/admin/trips/detail.php?route_id=$1 [END,QSA]
+RewriteRule ^api/v1/trips/([0-9]+)/?$ api/trips/detail.php?route_id=$1 [END,QSA]
+RewriteRule ^api/v1/trips/?$ api/trips/list.php [END]
+RewriteRule ^api/v1/me/journeys/?$ api/journeys/list.php [END]
+
+RewriteCond %{REQUEST_METHOD} =POST
+RewriteRule ^api/v1/relatives/?$ api/relatives/create.php [END]
+RewriteCond %{REQUEST_METHOD} =PUT
+RewriteRule ^api/v1/relatives/?$ api/relatives/update.php [END]
+RewriteCond %{REQUEST_METHOD} =DELETE
+RewriteRule ^api/v1/relatives/?$ api/relatives/delete.php [END]
+RewriteRule ^api/v1/relatives/?$ api/relatives/list.php [END]
+RewriteCond %{REQUEST_METHOD} =POST
+RewriteRule ^api/v1/priority/?$ api/priority/create.php [END]
+RewriteRule ^api/v1/priority/?$ api/priority/list.php [END]
+RewriteCond %{REQUEST_METHOD} =PATCH
+RewriteRule ^api/v1/admin/priority/?$ api/admin/priority/review.php [END]
+RewriteRule ^api/v1/admin/priority/?$ api/admin/priority/list.php [END]
+RewriteCond %{REQUEST_METHOD} =POST
+RewriteRule ^api/v1/admin/lines/?$ api/admin/lines/create.php [END]
+RewriteCond %{REQUEST_METHOD} =PUT
+RewriteRule ^api/v1/admin/lines/?$ api/admin/lines/update.php [END]
+RewriteRule ^api/v1/admin/lines/?$ api/admin/lines/list.php [END]
+RewriteCond %{REQUEST_METHOD} =PUT
+RewriteRule ^api/v1/admin/stations/?$ api/admin/stations/update.php [END]
+RewriteRule ^api/v1/admin/stations/?$ api/admin/stations/create.php [END]
+RewriteRule ^api/v1/admin/journeys/?$ api/admin/journeys/list.php [END]
+RewriteRule ^api/v1/admin/reports/traffic/?$ api/admin/reports/traffic.php [END]
+
+# API khong ton tai van tra JSON.
+RewriteRule ^api/v1(?:/.*)?$ api/not-found.php [END]
