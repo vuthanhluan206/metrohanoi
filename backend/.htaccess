@@ -1,8 +1,14 @@
 RewriteEngine On
+Options -Indexes
+SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1
+
+# Các thư mục nội bộ chỉ được PHP đọc trên máy chủ.
+RewriteRule ^(?:config|helpers|cloudflare|cloudinary|sql)(?:/|$) - [F,END]
 
 # Tài khoản
 RewriteRule ^api/v1/auth/register/?$ api/auth/register.php [END]
 RewriteRule ^api/v1/auth/login/?$ api/auth/login.php [END]
+RewriteRule ^api/v1/auth/turnstile/?$ api/auth/turnstile.php [END]
 RewriteRule ^api/v1/auth/logout/?$ api/auth/logout.php [END]
 
 # Hồ sơ: cùng URL /me, GET xem và PUT sửa
@@ -11,22 +17,23 @@ RewriteRule ^api/v1/me/?$ api/auth/update-profile.php [END]
 RewriteRule ^api/v1/me/?$ api/auth/profile.php [END]
 
 RewriteRule ^api/v1/me/change-password/?$ api/auth/change-password.php [END]
+RewriteRule ^api/v1/me/avatar/?$ api/auth/avatar.php [END]
 
 # Tuyến, ga và loại vé
-RewriteRule ^api/v1/lines/?$ api/lines/list.php [END]
-RewriteRule ^api/v1/lines/([0-9]+)/stations/?$ api/stations/list.php?line_id=$1 [END]
-RewriteRule ^api/v1/ticket-types/?$ api/ticket-types/list.php [END]
+RewriteRule ^api/v1/lines/?$ api/user/lines/list.php [END]
+RewriteRule ^api/v1/lines/([0-9]+)/stations/?$ api/user/stations/list.php?line_id=$1 [END]
+RewriteRule ^api/v1/ticket-types/?$ api/user/ticket-types/list.php [END]
 
 # Vé
-RewriteRule ^api/v1/tickets/buy/?$ api/tickets/buy.php [END]
-RewriteRule ^api/v1/tickets/active-qr/?$ api/tickets/active-qr.php [END]
-RewriteRule ^api/v1/tickets/([0-9]+)/?$ api/tickets/detail.php?id=$1 [END]
-RewriteRule ^api/v1/tickets/?$ api/tickets/list.php [END]
+RewriteRule ^api/v1/tickets/buy/?$ api/user/tickets/buy.php [END]
+RewriteRule ^api/v1/tickets/active-qr/?$ api/user/tickets/active-qr.php [END]
+RewriteRule ^api/v1/tickets/([0-9]+)/?$ api/user/tickets/detail.php?id=$1 [END]
+RewriteRule ^api/v1/tickets/?$ api/user/tickets/list.php [END]
 
 # Ví
-RewriteRule ^api/v1/wallet/?$ api/wallet/balance.php [END]
-RewriteRule ^api/v1/wallet/top-up/?$ api/wallet/topup.php [END]
-RewriteRule ^api/v1/wallet/transactions/?$ api/wallet/transactions.php [END]
+RewriteRule ^api/v1/wallet/?$ api/user/wallet/balance.php [END]
+RewriteRule ^api/v1/wallet/top-up/?$ api/user/wallet/topup.php [END]
+RewriteRule ^api/v1/wallet/transactions/?$ api/user/wallet/transactions.php [END]
 # Quan tri ve va thong ke
 RewriteRule ^api/v1/admin/tickets/validate-qr/?$ api/admin/tickets/validate-qr.php [END]
 RewriteRule ^api/v1/admin/tickets/check-in/?$ api/admin/tickets/check-in.php [END]
@@ -43,20 +50,20 @@ RewriteRule ^api/v1/admin/trips/([0-9]+)/status/?$ api/admin/trips/status.php?ro
 RewriteCond %{REQUEST_METHOD} =PATCH
 RewriteRule ^api/v1/admin/trips/([0-9]+)/?$ api/admin/trips/update.php?route_id=$1 [END,QSA]
 RewriteRule ^api/v1/admin/trips/([0-9]+)/?$ api/admin/trips/detail.php?route_id=$1 [END,QSA]
-RewriteRule ^api/v1/trips/([0-9]+)/?$ api/trips/detail.php?route_id=$1 [END,QSA]
-RewriteRule ^api/v1/trips/?$ api/trips/list.php [END]
-RewriteRule ^api/v1/me/journeys/?$ api/journeys/list.php [END]
+RewriteRule ^api/v1/trips/([0-9]+)/?$ api/user/trips/detail.php?route_id=$1 [END,QSA]
+RewriteRule ^api/v1/trips/?$ api/user/trips/list.php [END]
+RewriteRule ^api/v1/me/journeys/?$ api/user/journeys/list.php [END]
 
 RewriteCond %{REQUEST_METHOD} =POST
-RewriteRule ^api/v1/relatives/?$ api/relatives/create.php [END]
+RewriteRule ^api/v1/relatives/?$ api/user/relatives/create.php [END]
 RewriteCond %{REQUEST_METHOD} =PUT
-RewriteRule ^api/v1/relatives/?$ api/relatives/update.php [END]
+RewriteRule ^api/v1/relatives/?$ api/user/relatives/update.php [END]
 RewriteCond %{REQUEST_METHOD} =DELETE
-RewriteRule ^api/v1/relatives/?$ api/relatives/delete.php [END]
-RewriteRule ^api/v1/relatives/?$ api/relatives/list.php [END]
+RewriteRule ^api/v1/relatives/?$ api/user/relatives/delete.php [END]
+RewriteRule ^api/v1/relatives/?$ api/user/relatives/list.php [END]
 RewriteCond %{REQUEST_METHOD} =POST
-RewriteRule ^api/v1/priority/?$ api/priority/create.php [END]
-RewriteRule ^api/v1/priority/?$ api/priority/list.php [END]
+RewriteRule ^api/v1/priority/?$ api/user/priority/create.php [END]
+RewriteRule ^api/v1/priority/?$ api/user/priority/list.php [END]
 RewriteCond %{REQUEST_METHOD} =PATCH
 RewriteRule ^api/v1/admin/priority/?$ api/admin/priority/review.php [END]
 RewriteRule ^api/v1/admin/priority/?$ api/admin/priority/list.php [END]

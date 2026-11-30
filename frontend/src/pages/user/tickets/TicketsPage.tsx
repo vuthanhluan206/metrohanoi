@@ -42,17 +42,17 @@ export default function TicketsPage() {
     return () => { isActive = false; };
   }, []);
 
-  const filteredTickets = tickets.filter(t => 
+  const filteredTickets = tickets.filter(t =>
     activeTab === 'my_tickets' ? !t.relative_id : Boolean(t.relative_id)
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-24 max-w-md mx-auto shadow-lg relative">
+    <div className="min-h-dvh bg-gray-50 pb-24 max-w-3xl lg:max-w-5xl mx-auto shadow-lg relative">
       {/* Header & Nút Lịch sử góc phải */}
       <div className="bg-primary pt-8 pb-6 px-4 text-white rounded-b-[28px] flex justify-between items-center">
         <h1 className="text-xl font-bold">Thẻ vé của tôi</h1>
-        <button 
-          onClick={() => navigate('/journeys')}
+        <button
+          onClick={() => navigate('/user/journeys')}
           className="flex items-center gap-1.5 bg-white/20 px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-white/30 transition"
         >
           <History size={14} /> Lịch sử
@@ -62,7 +62,7 @@ export default function TicketsPage() {
       {/* 2 Sub-Tabs: Vé của tôi / Vé mua hộ */}
       <div className="px-4 mt-4">
         <div className="bg-gray-200/70 p-1 rounded-xl flex gap-1">
-          <button 
+          <button
             onClick={() => setActiveTab('my_tickets')}
             className={`flex-1 py-2 text-xs font-bold rounded-lg transition ${
               activeTab === 'my_tickets' ? 'bg-white text-primary shadow-sm' : 'text-gray-600'
@@ -70,7 +70,7 @@ export default function TicketsPage() {
           >
             Vé của tôi
           </button>
-          <button 
+          <button
             onClick={() => setActiveTab('bought_for_others')}
             className={`flex-1 py-2 text-xs font-bold rounded-lg transition ${
               activeTab === 'bought_for_others' ? 'bg-white text-primary shadow-sm' : 'text-gray-600'
@@ -88,9 +88,9 @@ export default function TicketsPage() {
         ) : filteredTickets.length === 0 ? (
           <div className="bg-white p-6 text-center rounded-2xl border border-gray-100">
             <p className="text-sm text-gray-500">Chưa có vé nào trong danh mục này</p>
-            <button 
-              onClick={() => navigate('/tickets/buy')} 
-              className="mt-3 text-xs bg-blue-50 text-primary font-bold px-4 py-2 rounded-full"
+            <button
+              onClick={() => navigate('/user/tickets/buy')}
+              className="mt-3 text-xs bg-emerald-50 text-primary font-bold px-4 py-2 rounded-full"
             >
               + Mua vé mới ngay
             </button>
@@ -116,7 +116,7 @@ export default function TicketsPage() {
                     type="button"
                     onClick={() => setExpandedQrTicketId(isQrExpanded ? null : ticket.id)}
                     aria-expanded={isQrExpanded}
-                    className="flex items-center gap-2 p-3 bg-blue-50 text-primary rounded-xl hover:bg-blue-100 transition"
+                    className="flex items-center gap-2 p-3 bg-emerald-50 text-primary rounded-xl hover:bg-emerald-100 transition"
                   >
                     <QrCode size={22} />
                     <span className="text-xs font-bold">{isQrExpanded ? 'Ẩn QR' : 'Hiện QR'}</span>
@@ -142,7 +142,7 @@ export default function TicketsPage() {
 
       {/* Nút Cập nhật danh sách vé (Refresh) ở dưới cùng */}
       <div className="px-4 mt-2">
-        <button 
+        <button
           onClick={fetchTickets}
           className="w-full bg-emerald-600 text-white font-bold py-3 rounded-xl text-sm shadow-md flex items-center justify-center gap-2 hover:bg-emerald-700 active:scale-95 transition"
         >

@@ -42,12 +42,12 @@ export default function RegistrationHistory() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-200 flex justify-center">
-      <div className="w-full max-w-md bg-gray-50 min-h-screen flex flex-col relative pb-28 shadow-xl">
-        
+    <div className="min-h-dvh bg-gray-200 flex justify-center">
+      <div className="w-full max-w-3xl lg:max-w-5xl bg-gray-50 min-h-dvh flex flex-col relative pb-28 shadow-xl">
+
         <div className="bg-white px-4 py-4 flex items-center gap-3 sticky top-0 z-10 border-b border-gray-100">
-          <button 
-            onClick={() => navigate(-1)} 
+          <button
+            onClick={() => navigate(-1)}
             className="p-1 -ml-1 hover:bg-gray-100 rounded-full transition"
           >
             <ArrowLeft size={22} className="text-gray-800" />
@@ -99,10 +99,10 @@ export default function RegistrationHistory() {
           )}
         </div>
 
-        <div className="fixed bottom-6 w-full max-w-md px-4 left-1/2 -translate-x-1/2 z-10">
-          <button 
-            onClick={() => navigate('/registration/new')}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow-md transition active:scale-[0.98] text-sm"
+        <div className="fixed bottom-6 w-full max-w-3xl lg:max-w-5xl px-4 left-1/2 -translate-x-1/2 z-10">
+          <button
+            onClick={() => navigate('/user/registration/new')}
+            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-md transition active:scale-[0.98] text-sm"
           >
             Gửi đơn đăng ký mới
           </button>

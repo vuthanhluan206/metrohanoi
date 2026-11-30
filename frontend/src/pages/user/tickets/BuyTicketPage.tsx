@@ -92,7 +92,7 @@ export default function BuyTicketPage() {
     // Kiểm tra client-side trước khi gửi
     if (customerType === 'priority' && !isPriorityApproved) {
       if (confirm('Tài khoản của bạn chưa được duyệt hồ sơ ưu tiên. Bạn có muốn gửi đơn đăng ký ngay bây giờ không?')) {
-        navigate('/registration/new');
+        navigate('/user/registration/new');
       }
       return;
     }
@@ -123,15 +123,15 @@ export default function BuyTicketPage() {
       const res = await ticketApi.buyTicket(payload);
 
       const resData = res.data as ApiResponsePayload | undefined;
-      const isSuccess = 
-        resData?.success === true || 
-        resData?.status === true || 
-        resData?.status === 200 || 
+      const isSuccess =
+        resData?.success === true ||
+        resData?.status === true ||
+        resData?.status === 200 ||
         resData?.status === 201;
 
       if (isSuccess) {
         alert(`Mua vé thành công! Đã trừ ${currentPrice.toLocaleString('vi-VN')}đ từ ví.`);
-        navigate('/tickets');
+        navigate('/user/tickets');
       } else {
         alert(resData?.message || 'Không thể mua vé.');
       }
@@ -143,7 +143,7 @@ export default function BuyTicketPage() {
       // ĐÃ FIX: Chỉ ép đăng ký ưu tiên nếu user ĐANG CHỌN nhóm ưu tiên
       if (customerType === 'priority' && (statusCode === 403 || (backendMessage && backendMessage.includes('chưa được duyệt')))) {
         if (confirm(`${backendMessage || 'Bạn chưa được duyệt đối tượng ưu tiên.'}\n\nBạn có muốn chuyển tới trang Đăng ký ưu tiên không?`)) {
-          navigate('/registration/new');
+          navigate('/user/registration/new');
         }
       } else if (backendMessage) {
         // Vé lượt bị lỗi (hết tiền ví, sai ga,...) thì chỉ báo lỗi string bình thường
@@ -157,9 +157,9 @@ export default function BuyTicketPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex justify-center">
-      <div className="w-full max-w-md bg-white min-h-screen flex flex-col relative pb-28 shadow-xl">
-        
+    <div className="min-h-dvh bg-gray-50 flex justify-center">
+      <div className="w-full max-w-3xl lg:max-w-5xl bg-white min-h-dvh flex flex-col relative pb-28 shadow-xl">
+
         {/* Header */}
         <div className="px-4 py-4 flex items-center gap-3 sticky top-0 z-10 bg-white border-b border-gray-100">
           <button onClick={() => navigate(-1)} className="p-1 -ml-1 hover:bg-gray-100 rounded-full transition cursor-pointer">
@@ -169,7 +169,7 @@ export default function BuyTicketPage() {
         </div>
 
         <div className="px-4 pt-4 flex-1">
-          
+
           {/* 1. CHỌN TUYẾN METRO */}
           <div className="mb-6 relative z-30">
             <h2 className="text-sm font-bold text-gray-800 mb-2">1. Chọn tuyến Metro</h2>
@@ -181,9 +181,9 @@ export default function BuyTicketPage() {
               <span className="text-sm font-bold text-gray-800 text-left truncate">
                 {selectedLine?.name ?? 'Đang tải tuyến...'}
               </span>
-              <ChevronDown 
-                size={18} 
-                className={`text-gray-500 shrink-0 transition-transform duration-300 ${isLineDropdownOpen ? 'rotate-180' : ''}`} 
+              <ChevronDown
+                size={18}
+                className={`text-gray-500 shrink-0 transition-transform duration-300 ${isLineDropdownOpen ? 'rotate-180' : ''}`}
               />
             </button>
 
@@ -199,8 +199,8 @@ export default function BuyTicketPage() {
                       setDestinationStationId(null);
                       setIsLineDropdownOpen(false);
                     }}
-                    className={`w-full text-left p-3.5 border-b border-gray-50 last:border-0 text-sm hover:bg-blue-50 cursor-pointer ${
-                      lineId === line.id ? 'bg-blue-50/70 font-bold text-blue-700' : 'font-medium text-gray-700'
+                    className={`w-full text-left p-3.5 border-b border-gray-50 last:border-0 text-sm hover:bg-emerald-50 cursor-pointer ${
+                      lineId === line.id ? 'bg-emerald-50/70 font-bold text-emerald-700' : 'font-medium text-gray-700'
                     }`}
                   >
                     {line.name}
@@ -218,7 +218,7 @@ export default function BuyTicketPage() {
                 type="button"
                 onClick={() => handleSelectCustomerType('normal')}
                 className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-bold transition-all cursor-pointer ${
-                  customerType === 'normal' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+                  customerType === 'normal' ? 'bg-white text-emerald-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
                 }`}
               >
                 <User size={16} /> Phổ thông
@@ -227,7 +227,7 @@ export default function BuyTicketPage() {
                 type="button"
                 onClick={() => handleSelectCustomerType('priority')}
                 className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-bold transition-all cursor-pointer ${
-                  customerType === 'priority' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+                  customerType === 'priority' ? 'bg-white text-emerald-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
                 }`}
               >
                 <Award size={16} /> Ưu tiên
@@ -245,8 +245,8 @@ export default function BuyTicketPage() {
                   </p>
                   <button
                     type="button"
-                    onClick={() => navigate('/registration/new')}
-                    className="mt-2 text-xs font-bold text-blue-600 hover:underline cursor-pointer"
+                    onClick={() => navigate('/user/registration/new')}
+                    className="mt-2 text-xs font-bold text-emerald-600 hover:underline cursor-pointer"
                   >
                     Đăng ký đối tượng ưu tiên ngay &rarr;
                   </button>
@@ -260,19 +260,19 @@ export default function BuyTicketPage() {
             <h2 className="text-sm font-bold text-gray-800 mb-2">3. Chọn loại vé</h2>
             <div className="space-y-3">
               {activeTickets.map((ticket) => (
-                <div 
+                <div
                   key={ticket.id}
                   onClick={() => setSelectedTicketTypeId(ticket.id)}
                   className={`p-4 rounded-xl border-2 transition cursor-pointer flex justify-between items-center ${
-                    currentTicket?.id === ticket.id ? 'border-blue-500 bg-blue-50' : 'border-gray-100 bg-white hover:border-gray-200'
+                    currentTicket?.id === ticket.id ? 'border-emerald-500 bg-emerald-50' : 'border-gray-100 bg-white hover:border-gray-200'
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={`p-2 rounded-lg ${currentTicket?.id === ticket.id ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-400'}`}>
+                    <div className={`p-2 rounded-lg ${currentTicket?.id === ticket.id ? 'bg-emerald-500 text-white' : 'bg-gray-100 text-gray-400'}`}>
                       <Ticket size={20} />
                     </div>
                     <div>
-                      <p className={`text-sm font-bold ${currentTicket?.id === ticket.id ? 'text-blue-700' : 'text-gray-800'}`}>
+                      <p className={`text-sm font-bold ${currentTicket?.id === ticket.id ? 'text-emerald-700' : 'text-gray-800'}`}>
                         {ticket.name}
                       </p>
                       <p className="text-[11px] text-gray-500 mt-0.5 max-w-50 leading-tight">{`Có giá trị ${ticket.valid_days} ngày kể từ lúc mua`}</p>
@@ -286,18 +286,18 @@ export default function BuyTicketPage() {
 
           {/* 4. CHỌN GA ĐI / GA ĐẾN (Vé lượt) */}
           {currentTicket?.type === 'SINGLE' && (
-            <div className="mb-6 p-4 bg-blue-50/50 border border-blue-100 rounded-2xl relative z-10">
-              <h2 className="text-sm font-bold text-blue-900 mb-3 flex items-center gap-2">
-                <MapPin size={16} className="text-blue-600" /> Chọn chặng đi (Vé lượt)
+            <div className="mb-6 p-4 bg-emerald-50/50 border border-emerald-100 rounded-2xl relative z-10">
+              <h2 className="text-sm font-bold text-emerald-900 mb-3 flex items-center gap-2">
+                <MapPin size={16} className="text-emerald-600" /> Chọn chặng đi (Vé lượt)
               </h2>
-              
-              <div className="grid grid-cols-2 gap-3">
+
+              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-gray-600 block mb-1">Ga đi</label>
                   <select
                     value={originStationId ?? ''}
                     onChange={(e) => setOriginStationId(Number(e.target.value))}
-                    className="w-full p-2.5 bg-white border border-gray-200 rounded-xl text-xs font-bold text-gray-800 focus:ring-2 focus:ring-blue-500 outline-none"
+                    className="w-full p-2.5 bg-white border border-gray-200 rounded-xl text-xs font-bold text-gray-800 focus:ring-2 focus:ring-emerald-500 outline-none"
                   >
                     {stations.map((st) => (
                       <option key={st.id} value={st.id}>{st.name}</option>
@@ -310,7 +310,7 @@ export default function BuyTicketPage() {
                   <select
                     value={destinationStationId ?? ''}
                     onChange={(e) => setDestinationStationId(Number(e.target.value))}
-                    className="w-full p-2.5 bg-white border border-gray-200 rounded-xl text-xs font-bold text-gray-800 focus:ring-2 focus:ring-blue-500 outline-none"
+                    className="w-full p-2.5 bg-white border border-gray-200 rounded-xl text-xs font-bold text-gray-800 focus:ring-2 focus:ring-emerald-500 outline-none"
                   >
                     {stations.map((st) => (
                       <option key={st.id} value={st.id}>{st.name}</option>
@@ -324,16 +324,16 @@ export default function BuyTicketPage() {
         </div>
 
         {/* KHUNG THANH TOÁN */}
-        <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-gray-100 p-4 z-20 shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
+        <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-3xl lg:max-w-5xl bg-white border-t border-gray-100 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] z-20 shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
           <div className="flex justify-between items-center mb-3">
             <span className="text-sm text-gray-500">Tổng thanh toán:</span>
-            <span className="text-xl font-black text-blue-600">{`${currentPrice.toLocaleString('vi-VN')} đ`}</span>
+            <span className="text-xl font-black text-emerald-600">{`${currentPrice.toLocaleString('vi-VN')} đ`}</span>
           </div>
-          <button 
+          <button
             type="button"
             onClick={handleBuyTicket}
             disabled={isSubmitting || !currentTicket || lineId === null}
-            className="w-full bg-blue-600 text-white font-bold py-3.5 rounded-xl flex justify-center items-center gap-2 hover:bg-blue-700 active:scale-[0.98] transition cursor-pointer disabled:opacity-50"
+            className="w-full bg-emerald-600 text-white font-bold py-3.5 rounded-xl flex justify-center items-center gap-2 hover:bg-emerald-700 active:scale-[0.98] transition cursor-pointer disabled:opacity-50"
           >
             <CreditCard size={20} /> {isSubmitting ? 'Đang xử lý...' : 'Thanh toán qua Ví nội bộ'}
           </button>

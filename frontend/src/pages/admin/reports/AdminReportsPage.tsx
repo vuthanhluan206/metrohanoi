@@ -57,23 +57,23 @@ export default function AdminReportsPage() {
       <h2 className="text-2xl font-bold mb-6 text-gray-800">Thống kê & Báo cáo doanh thu</h2>
 
       <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-6 flex flex-wrap gap-4 items-end">
-        
+
         <div>
            <label className="block text-xs font-bold text-gray-600 mb-1">Từ ngày</label>
            <input type="date" value={fromDate} onChange={e => setFromDate(e.target.value)}
-             className="border border-gray-200 p-2 rounded-lg text-sm font-medium outline-none focus:border-blue-500"/>
+             className="border border-gray-200 p-2 rounded-lg text-sm font-medium outline-none focus:border-emerald-500"/>
         </div>
 
         <div>
            <label className="block text-xs font-bold text-gray-600 mb-1">Đến ngày</label>
            <input type="date" value={toDate} onChange={e => setToDate(e.target.value)}
-             className="border border-gray-200 p-2 rounded-lg text-sm font-medium outline-none focus:border-blue-500"/>
+             className="border border-gray-200 p-2 rounded-lg text-sm font-medium outline-none focus:border-emerald-500"/>
         </div>
 
         <div>
           <label className="block text-xs font-bold text-gray-600 mb-1">Lọc Tuyến tàu</label>
           <select value={lineId} onChange={e => setLineId(e.target.value)}
-            className="border border-gray-200 p-2 rounded-lg text-sm font-medium min-w-35 outline-none focus:border-blue-500">
+            className="border border-gray-200 p-2 rounded-lg text-sm font-medium min-w-35 outline-none focus:border-emerald-500">
             <option value="">Tất cả các tuyến</option>
             <option value="1">Cát Linh - Hà Đông</option>
             <option value="2">Nhổn - Ga Hà Nội</option>
@@ -83,7 +83,7 @@ export default function AdminReportsPage() {
         <div>
           <label className="block text-xs font-bold text-gray-600 mb-1">Lọc Loại vé</label>
           <select value={ticketTypeId} onChange={e => setTicketTypeId(e.target.value)}
-            className="border border-gray-200 p-2 rounded-lg text-sm font-medium min-w-35 outline-none focus:border-blue-500">
+            className="border border-gray-200 p-2 rounded-lg text-sm font-medium min-w-35 outline-none focus:border-emerald-500">
             <option value="">Tất cả loại vé</option>
             <option value="1">Vé lượt</option>
             <option value="2">Vé ngày</option>
@@ -95,15 +95,15 @@ export default function AdminReportsPage() {
           <div>
             <label className="block text-xs font-bold text-gray-600 mb-1">Nhóm hiển thị</label>
             <select value={groupBy} onChange={(e) => setGroupBy(e.target.value as ReportGroupBy)}
-              className="border border-blue-300 bg-blue-50 p-2 rounded-lg text-sm font-bold text-blue-700 outline-none">
+              className="border border-emerald-300 bg-emerald-50 p-2 rounded-lg text-sm font-bold text-emerald-700 outline-none">
               <option value="day">Theo ngày</option>
               <option value="line">Theo tuyến tàu</option>
               <option value="ticket_type">Theo loại vé</option>
             </select>
           </div>
-          
+
           <button onClick={() => setRefreshKey((key) => key + 1)}
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg font-bold text-sm hover:bg-blue-700 transition-colors h-10.5 self-end shadow-sm">
+            className="bg-emerald-600 text-white px-6 py-2 rounded-lg font-bold text-sm hover:bg-emerald-700 transition-colors h-10.5 self-end shadow-sm">
             Áp dụng lọc
           </button>
         </div>
@@ -130,7 +130,7 @@ export default function AdminReportsPage() {
                 reports.map((item, index) => (
                   <tr key={index} className="hover:bg-gray-50 transition-colors">
                     <td className="p-4 font-bold text-gray-800">{item.label}</td>
-                    <td className="p-4 text-center font-semibold text-blue-600">{item.tickets_sold} vé</td>
+                    <td className="p-4 text-center font-semibold text-emerald-600">{item.tickets_sold} vé</td>
                     <td className="p-4 text-right font-bold text-emerald-600">
                       {Number(item.revenue).toLocaleString('vi-VN')} đ
                     </td>

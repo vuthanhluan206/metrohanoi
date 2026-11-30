@@ -2,7 +2,6 @@
 
 require_once __DIR__ . '/../../helpers/request.php';
 require_once __DIR__ . '/../../helpers/auth.php';
-require_once __DIR__ . '/../../helpers/csrf.php';
 
 require_method('GET');
 
@@ -13,7 +12,7 @@ require_once __DIR__ . '/../../config/database.php';
 
 try {
     $stmt = $conn->prepare(
-        'SELECT id, fullname, phone, created_at
+        'SELECT id, fullname, phone, created_at, avatar_url
          FROM `users`
          WHERE id = ?'
     );
@@ -38,6 +37,7 @@ try {
             'fullname' => $user['fullname'],
             'phone' => $user['phone'],
             'created_at' => $user['created_at'],
+            'avatar_url' => $user['avatar_url'],
             'csrf_token' => csrf_token()
         ]
     );

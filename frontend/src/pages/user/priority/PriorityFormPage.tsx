@@ -10,7 +10,7 @@ const CATEGORIES = [
   'Người có công với cách mạng',
   'Hộ nghèo / Cận nghèo',
 ];
-const inputClass = 'w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-3 text-sm text-gray-800 font-medium focus:outline-none focus:border-blue-500';
+const inputClass = 'w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-3 text-sm text-gray-800 font-medium focus:outline-none focus:border-emerald-500';
 
 export default function PriorityFormPage() {
   const navigate = useNavigate();
@@ -36,7 +36,7 @@ export default function PriorityFormPage() {
         reason: `Đăng ký diện: ${category}`,
       });
       alert('Đã gửi đơn đăng ký ưu tiên thành công!');
-      navigate('/registration/history');
+      navigate('/user/registration/history');
     } catch (error) {
       const message = (error as { response?: { data?: { message?: string } } }).response?.data?.message;
       setErrorMsg(message || 'Không thể kết nối đến máy chủ.');
@@ -46,7 +46,7 @@ export default function PriorityFormPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 max-w-md mx-auto">
+    <div className="min-h-dvh bg-gray-50 max-w-3xl lg:max-w-5xl mx-auto">
       <div className="bg-white px-4 py-4 flex items-center gap-3 sticky top-0 z-10 shadow-sm">
         <button onClick={() => navigate(-1)} className="p-1 -ml-1 hover:bg-gray-100 rounded-full">
           <ArrowLeft size={24} className="text-gray-800" />

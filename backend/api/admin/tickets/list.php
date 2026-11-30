@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../../helpers/bootstrap.php';
-require_once __DIR__ . '/../../../helpers/ticket-filters.php';
+require_once __DIR__ . '/../../../helpers/tickets.php';
 require_method('GET');
 require_admin();
 [$where, $params] = ticket_filters();

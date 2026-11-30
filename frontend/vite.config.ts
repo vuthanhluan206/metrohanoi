@@ -16,13 +16,10 @@ export default defineConfig({
   ],
   server: {
     proxy: {
-      '/api': {
+      '/backend': {
         target: 'http://127.0.0.1',
         changeOrigin: true,
-        rewrite: (path) => {
-          const normalizedPath = path.replace(/^\/api\/api(?=\/|$)/, '/api')
-          return `/${projectDirectory}/backend${normalizedPath}`
-        },
+        rewrite: (path) => `/${projectDirectory}${path}`,
         configure: (proxy) => {
           proxy.on('proxyReq', (proxyRequest, request) => {
             const authorization = request.headers.authorization

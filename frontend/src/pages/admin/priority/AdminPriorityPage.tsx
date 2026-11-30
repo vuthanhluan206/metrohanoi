@@ -62,7 +62,7 @@ export default function AdminPriorityPage() {
 
   const handleAction = async (id: number, status: 'APPROVED' | 'REJECTED') => {
     if (!window.confirm(`Xác nhận ${status === 'APPROVED' ? 'Duyệt' : 'Từ chối'} hồ sơ này?`)) return;
-    
+
     try {
       await adminApi.reviewPriorityApplication(id, status, status === 'REJECTED' ? 'Giấy tờ không hợp lệ' : '');
       alert('Cập nhật trạng thái thành công!');
@@ -127,7 +127,7 @@ export default function AdminPriorityPage() {
                       <p className="text-xs text-gray-500">{app.phone}</p>
                     </td>
                     <td className="p-4">
-                      <span className="px-2 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-md">
+                      <span className="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-md">
                         {app.reason}
                       </span>
                     </td>

@@ -1,12 +1,12 @@
 import axios from 'axios';
 
 const axiosInstance = axios.create({
-  baseURL: '/api',
+  baseURL: '/backend/api',
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
   },
-  withCredentials: false 
+  withCredentials: false
 });
 
 // Interceptors: Tự động đính kèm CSRF Token và Authorization Token vào Header mọi request
@@ -27,7 +27,7 @@ axiosInstance.interceptors.response.use(
     (error) => {
         if (error.response?.status === 401 && !error.config?.url?.includes('/auth/login') && localStorage.getItem('token')) {
             localStorage.clear();
-            window.location.assign(window.location.pathname.startsWith('/admin') ? '/admin/login' : '/login');
+            window.location.assign(window.location.pathname.startsWith('/admin') ? '/admin/login' : '/user/login');
         }
         return Promise.reject(error);
     }

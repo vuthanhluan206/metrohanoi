@@ -3,7 +3,6 @@
 
 require_once __DIR__ . '/../../helpers/request.php';
 require_once __DIR__ . '/../../helpers/auth.php';
-require_once __DIR__ . '/../../helpers/csrf.php';
 
 require_method('POST');
 
@@ -33,6 +32,11 @@ if (
     || strpos($userPassword, "\0") !== false
 ) {
     respond(false, 'Mật khẩu không hợp lệ.', null, 400);
+}
+
+require_once __DIR__ . '/../../cloudflare/turnstile.php';
+if (!verify_turnstile($input['turnstile_token'] ?? null)) {
+    respond(false, 'Vui lòng xác thực Cloudflare và thử lại.', null, 403);
 }
 
 require_once __DIR__ . '/../../config/database.php';
@@ -71,7 +75,7 @@ try {
     $_SESSION['user_id'] = (int) $user['id'];
 
     // THÊM: Lấy ID phiên làm việc hiện tại để làm Token
-    $token = session_id(); 
+    $token = session_id();
 
     respond(
     true,
@@ -80,7 +84,7 @@ try {
         'id' => (int) $user['id'],
         'fullname' => $user['fullname'],
         'phone' => $user['phone'],
-        'role' => $user['role'], 
+        'role' => $user['role'],
         'csrf_token' => csrf_token(),
         'token' => $token // THÊM DÒNG NÀY: Trả token về cho React
     ]

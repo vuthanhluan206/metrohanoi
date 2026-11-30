@@ -2,7 +2,6 @@
 
 require_once __DIR__ . '/../../helpers/request.php';
 require_once __DIR__ . '/../../helpers/auth.php';
-require_once __DIR__ . '/../../helpers/csrf.php';
 
 require_method('POST');
 

@@ -1,4 +1,4 @@
-import { ArrowLeft, TrainTrack } from 'lucide-react';
+import { ArrowLeft, TrainFront } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { journeyApi } from '../../../api/journey.api';
@@ -32,9 +32,9 @@ export default function JourneyHistoryPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 flex justify-center">
-      <div className="w-full max-w-md bg-white min-h-screen flex flex-col relative pb-10 shadow-xl">
-        
+    <div className="min-h-dvh bg-gray-50 flex justify-center">
+      <div className="w-full max-w-3xl lg:max-w-5xl bg-white min-h-dvh flex flex-col relative pb-10 shadow-xl">
+
         {/* Header */}
         <div className="px-4 py-4 flex items-center gap-3 sticky top-0 z-10 bg-white border-b border-gray-100">
           <button onClick={() => navigate(-1)} className="p-1 -ml-1 hover:bg-gray-100 rounded-full transition cursor-pointer">
@@ -49,16 +49,16 @@ export default function JourneyHistoryPage() {
             <div className="text-center text-gray-400 py-10 font-medium text-sm">Đang tải lịch sử...</div>
           ) : journeys.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-center">
-              <div className="w-16 h-16 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mb-3">
-                <TrainTrack size={32} />
+              <div className="w-16 h-16 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mb-3">
+                <TrainFront size={32} />
               </div>
               <p className="text-sm font-bold text-gray-800">Chưa có chuyến đi nào</p>
               <p className="text-xs text-gray-400 mt-1 max-w-xs">
                 Lịch sử sẽ được ghi nhận sau khi bạn quét mã QR vé tại cổng soát vé ga Metro.
               </p>
               <button
-                onClick={() => navigate('/tickets/buy')}
-                className="mt-5 bg-blue-600 text-white font-bold px-5 py-2.5 rounded-xl text-xs hover:bg-blue-700 transition cursor-pointer"
+                onClick={() => navigate('/user/tickets/buy')}
+                className="mt-5 bg-emerald-600 text-white font-bold px-5 py-2.5 rounded-xl text-xs hover:bg-emerald-700 transition cursor-pointer"
               >
                 Mua vé đi ngay
               </button>

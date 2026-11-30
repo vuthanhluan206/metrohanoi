@@ -2,7 +2,7 @@
 
 @theme {
   /* Khai báo màu chủ đạo của app Metro */
-  --color-primary: #0066FF;
+  --color-primary: #047857;
   --color-success: #00C853;
   --color-warning: #FF8F00;
 }
@@ -10,4 +10,31 @@
 body {
   background-color: #F3F4F6;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+/* Passenger layout adapts navigation and content to the viewport. */
+.user-shell { min-height: 100dvh; background: #f1f6f3; }
+.user-content { width: 100%; max-width: 64rem; min-width: 0; margin-inline: auto; padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+.user-content > div { min-height: calc(100dvh - 5.5rem); }
+.user-nav { position: fixed; inset: auto 0 0; z-index: 1000; background: white; border-top: 1px solid #e2e8f0; padding: .5rem max(.25rem, env(safe-area-inset-right)) max(.5rem, env(safe-area-inset-bottom)) max(.25rem, env(safe-area-inset-left)); box-shadow: 0 -4px 24px #0f172a08; }
+.user-brand { display: none; }
+.user-nav-items { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; }
+.user-nav-link { display: flex; min-width: 0; min-height: 48px; align-items: center; justify-content: center; flex-direction: column; gap: 4px; color: #64748b; border-radius: 12px; font-size: clamp(10px, 2.6vw, 12px); font-weight: 600; text-decoration: none; padding: 6px 2px; }
+.user-nav-link.is-active { background: #ecfdf5; color: #047857; }
+.user-nav-qr { color: #047857; }
+.user-nav-link:hover { background: #f1f5f9; }
+.user-shell :focus-visible { outline: 3px solid #047857; outline-offset: 3px; }
+.user-skip-link { position: fixed; top: -100px; left: 1rem; z-index: 1100; background: white; color: #047857; padding: 12px; border-radius: 8px; }
+.user-skip-link:focus { top: 1rem; }
+@media (min-width: 768px) {
+  .user-nav { position: sticky; top: 0; bottom: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px max(24px, calc((100% - 64rem) / 2)); border-top: 0; border-bottom: 1px solid #e2e8f0; }
+  .user-brand { display: flex; align-items: center; gap: 10px; color: #047857; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+  .user-brand small { display: block; color: #64748b; font-size: 11px; font-weight: 500; letter-spacing: 0; }
+  .user-nav-items { width: auto; gap: 4px; }
+  .user-nav-link { padding: 8px 14px; font-size: 12px; }
+  .user-content { padding: 24px 0; }
+  .user-content > div { min-height: calc(100dvh - 136px); border-radius: 24px; }
+  .user-content .min-h-dvh { min-height: calc(100dvh - 136px); }
+}
+@media (min-width: 768px) and (max-width: 1080px) {
+  .user-content { padding-inline: 24px; }
 }

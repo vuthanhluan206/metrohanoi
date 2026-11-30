@@ -1,6 +1,6 @@
 <?php
 // Các hàm chạy câu lệnh SQL. Dấu ? và $params giống PreparedStatement, chống SQL Injection.
-require_once __DIR__ . '/response.php';
+require_once __DIR__ . '/request.php';
 require_once __DIR__ . '/../config/database.php';
 
 // SELECT nhiều dòng.

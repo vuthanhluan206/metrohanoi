@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../../helpers/journeys.php';
+require_once __DIR__ . '/../../../helpers/tickets.php';
 require_method('GET');
 require_admin();
 [$page,$size,$offset] = pagination();

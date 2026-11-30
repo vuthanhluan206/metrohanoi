@@ -44,7 +44,7 @@ export default function RelativesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-24 max-w-md mx-auto relative shadow-lg">
+    <div className="min-h-dvh bg-gray-50 pb-24 max-w-3xl lg:max-w-5xl mx-auto relative shadow-lg">
       <div className="bg-primary pt-8 pb-6 px-4 text-white rounded-b-[28px] flex justify-between items-center">
         <div className="flex items-center gap-3">
           <button onClick={() => navigate(-1)} className="p-2 bg-white/10 rounded-full hover:bg-white/20">
@@ -84,7 +84,7 @@ export default function RelativesPage() {
               <div>
                 <h4 className="font-bold text-gray-800 text-sm">{r.fullname}</h4>
                 <p className="text-xs text-gray-400">Ngày sinh: {new Date(r.birth_date).toLocaleDateString('vi-VN')}</p>
-                <span className="inline-block mt-2 text-[10px] bg-blue-50 text-primary font-bold px-2 py-0.5 rounded-full">{r.relationship}</span>
+                <span className="inline-block mt-2 text-[10px] bg-emerald-50 text-primary font-bold px-2 py-0.5 rounded-full">{r.relationship}</span>
               </div>
               <button onClick={() => handleDelete(r.id)} aria-label="Xóa" className="text-red-400 hover:text-red-600 p-2">
                 <Trash2 size={18} />

@@ -9,10 +9,10 @@ export const ticketApi = {
     destination_station_id?: number;
     relative_id?: number;
   }) =>
-    axiosInstance.post('/tickets/buy.php', data, {
+    axiosInstance.post('/user/tickets/buy.php', data, {
       headers: { 'X-Idempotency-Key': newIdempotencyKey() },
     }),
-  getMyTickets: () => axiosInstance.get('/tickets/list.php'),
-  getActiveQR: () => axiosInstance.get('/tickets/active-qr.php'),
-  getTicketDetail: (id: number) => axiosInstance.get(`/tickets/detail.php?id=${id}`),
+  getMyTickets: () => axiosInstance.get('/user/tickets/list.php'),
+  getActiveQR: () => axiosInstance.get('/user/tickets/active-qr.php'),
+  getTicketDetail: (id: number) => axiosInstance.get(`/user/tickets/detail.php?id=${id}`),
 };

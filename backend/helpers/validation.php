@@ -1,6 +1,6 @@
 <?php
 // Kiểm tra dữ liệu đầu vào trước khi xử lý nghiệp vụ.
-require_once __DIR__ . '/response.php';
+require_once __DIR__ . '/request.php';
 
 function id_value(array $input, string $key): int
 {
@@ -17,7 +17,7 @@ function id_value(array $input, string $key): int
     return (int) $value;
 }
 
-function text_value(array $input, string $key, int $max = 100): string 
+function text_value(array $input, string $key, int $max = 100): string
 {
     $value = $input[$key] ?? null;
     if(!is_string($value)){
@@ -62,4 +62,29 @@ function route_id(): int
     }
     // Hỗ trợ mở trực tiếp file PHP khi học và debug.
     return id_value($_GET, 'id');
+}
+
+// Phân trang danh sách.
+
+function pagination(): array
+{
+    $page = isset($_GET['page']) ? id_value($_GET, 'page') : 1;
+    $pageSize = isset($_GET['per_page']) ? id_value($_GET, 'per_page') : 20;
+    if ($page > 1000000 || $pageSize > 100) {
+        validation_error(['pagination' => 'page tối đa 1000000, per_page tối đa 100.']);
+    }
+    return [$page, $pageSize, ($page - 1) * $pageSize];
+}
+
+function paged(array $items, int $total, int $page, int $pageSize): array
+{
+    return [
+        'items' => $items,
+        'pagination' => [
+            'page' => $page,
+            'per_page' => $pageSize,
+            'total' => $total,
+            'total_pages' => (int) ceil($total / $pageSize)
+        ]
+    ];
 }

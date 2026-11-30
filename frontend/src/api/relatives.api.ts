@@ -11,7 +11,7 @@ export interface Relative extends RelativeData {
 }
 
 export const relativesApi = {
-  getRelatives: () => axiosInstance.get('/relatives/list.php'),
-  createRelative: (data: RelativeData) => axiosInstance.post('/relatives/create.php', data),
-  deleteRelative: (id: number) => axiosInstance.delete('/relatives/delete.php', { data: { id } }),
+  getRelatives: () => axiosInstance.get('/user/relatives/list.php'),
+  createRelative: (data: RelativeData) => axiosInstance.post('/user/relatives/create.php', data),
+  deleteRelative: (id: number) => axiosInstance.delete('/user/relatives/delete.php', { data: { id } }),
 };

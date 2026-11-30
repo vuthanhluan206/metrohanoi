@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS `users` (
     `wallet_balance` decimal(12,2) NOT NULL DEFAULT 0.00,
     `created_at` datetime NOT NULL DEFAULT current_timestamp(),
     `role` enum('USER','ADMIN') NOT NULL DEFAULT 'USER',
+    `avatar_url` varchar(2048) DEFAULT NULL,
     PRIMARY KEY (`id`),
     UNIQUE KEY `uq_users_phone` (`phone`),
     CONSTRAINT `chk_users_balance` CHECK (`wallet_balance` >= 0)

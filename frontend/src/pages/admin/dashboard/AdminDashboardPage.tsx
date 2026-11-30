@@ -18,7 +18,7 @@ export default function AdminDashboardPage() {
   });
   // Khởi tạo state mặc định là tuyến đầu tiên
   const [selectedLineId, setSelectedLineId] = useState(METRO_LINES[0].id);
-  
+
   // Lấy ra danh sách ga của tuyến đang được chọn
   const currentLine = METRO_LINES.find(line => line.id === selectedLineId) || METRO_LINES[0];
   const stationsData = currentLine.stations;
@@ -39,7 +39,7 @@ export default function AdminDashboardPage() {
   }, []);
 
   const statsCards = [
-    { label: 'Khách hàng', value: statsData.total_users.toString(), icon: Users, accent: 'bg-blue-50 text-blue-600' },
+    { label: 'Khách hàng', value: statsData.total_users.toString(), icon: Users, accent: 'bg-emerald-50 text-emerald-600' },
     { label: 'Doanh thu', value: new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(statsData.today_revenue), icon: Wallet, accent: 'bg-emerald-50 text-emerald-600' },
     { label: 'Lượt đi', value: statsData.today_trips.toString(), icon: Ticket, accent: 'bg-violet-50 text-violet-600' },
     { label: 'Hồ sơ chờ', value: statsData.pending_profiles.toString(), icon: TrendingUp, accent: 'bg-amber-50 text-amber-600' },
@@ -64,11 +64,11 @@ export default function AdminDashboardPage() {
           <button
             type="button"
             onClick={() => navigate('/admin/scan-qr')}
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
           >
             <QrCode size={18} /> Quét QR vé
           </button>
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
             <Clock size={14} /> Cập nhật realtime
           </div>
         </div>
@@ -93,10 +93,10 @@ export default function AdminDashboardPage() {
           {/* Header chứa nút Chọn tuyến */}
           <div className="flex items-center justify-between mb-4 border-b pb-3">
             <h3 className="font-bold text-gray-800">Bản đồ Live Tracking</h3>
-            <select 
-              value={selectedLineId} 
+            <select
+              value={selectedLineId}
               onChange={(e) => setSelectedLineId(e.target.value)}
-              className="p-2 border-2 border-blue-100 rounded-lg text-sm bg-blue-50/50 outline-none font-bold text-blue-700 cursor-pointer hover:bg-blue-100 transition-colors"
+              className="p-2 border-2 border-emerald-100 rounded-lg text-sm bg-emerald-50/50 outline-none font-bold text-emerald-700 cursor-pointer hover:bg-emerald-100 transition-colors"
             >
               {METRO_LINES.map(line => (
                 <option key={line.id} value={line.id}>
@@ -108,9 +108,9 @@ export default function AdminDashboardPage() {
 
           {/* Bản đồ động */}
           <div className="flex-1 relative">
-            <InteractiveMetroMap 
-              stations={stationsData} 
-              trains={realTrains} 
+            <InteractiveMetroMap
+              stations={stationsData}
+              trains={realTrains}
               onSelectStation={(name) => console.log("Admin click ga:", name)}
             />
           </div>

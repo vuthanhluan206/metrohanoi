@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/response.php';
+require_once __DIR__ . '/request.php';
 function start_session(): void
 {
     if (session_status() === PHP_SESSION_NONE) {
@@ -20,9 +20,9 @@ function start_session(): void
 
         // 3. Khởi tạo Session nhưng TẮT HOÀN TOÀN việc dùng Cookie
         session_start([
-            'use_cookies' => false, 
+            'use_cookies' => false,
             'use_only_cookies' => false,
-            'use_strict_mode' => false 
+            'use_strict_mode' => false
         ]);
     }
 }
@@ -52,4 +52,34 @@ function require_admin(): int
         respond(false, 'Chỉ quản trị viên được thực hiện thao tác này.', null, 403);
     }
     return $userId;
+}
+
+// Lấy token của phiên hiện tại; chưa có thì tạo mới.
+function csrf_token(): string
+{
+    start_session();
+
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+
+    return $_SESSION['csrf_token'];
+}
+
+// Kiểm tra token frontend gửi trong header.
+function require_csrf(): void
+{
+    start_session();
+
+    $providedToken = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+    $storedToken = $_SESSION['csrf_token'] ?? '';
+
+    if (
+        !is_string($providedToken)
+        || !is_string($storedToken)
+        || $storedToken === ''
+        || !hash_equals($storedToken, $providedToken)
+    ) {
+        respond(false, 'CSRF token thiếu hoặc không hợp lệ.', null, 403);
+    }
 }

@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/../helpers/response.php';
+if (is_file(__DIR__ . '/local.php')) require_once __DIR__ . '/local.php';
+require_once __DIR__ . '/../helpers/request.php';
 // Production: đặt biến môi trường METRO_DB_*; không đặt thì dùng mặc định của XAMPP.
 $host = getenv('METRO_DB_HOST') ?: '127.0.0.1';
 $port = (int) (getenv('METRO_DB_PORT') ?: 3306);

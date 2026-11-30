@@ -1,8 +1,7 @@
 # Thư viện tải về
 node_modules/
-# Bản build và gói deploy (deploy/ có thể chứa mật khẩu database)
+# Build frontend
 dist/
-deploy/
 # Cấu hình bí mật, log, file tạm
 .env
 .env.*
@@ -12,3 +11,5 @@ deploy/
 .dev.vars
 # Tài liệu thiết kế có thông tin cá nhân, chỉ giữ trên máy (repo đang public)
 Tai_lieu_thiet_ke/
+
+/backend/config/local.php

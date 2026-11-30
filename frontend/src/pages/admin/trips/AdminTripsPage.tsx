@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { adminTripsApi } from '../../../api/admin-trips.api';
-import { TrainTrack, Plus, Search, Calendar, ArrowRight, X } from 'lucide-react';
+import { TrainFront, Plus, Search, Calendar, ArrowRight, X } from 'lucide-react';
 
 interface Trip {
   id: number;
@@ -52,7 +52,7 @@ export default function AdminTripsPage() {
           <h2 className="text-2xl font-bold text-gray-900">Điều hành chuyến tàu</h2>
           <p className="text-sm text-gray-500 mt-1">Lên lịch, giám sát lộ trình và trạng thái các đoàn tàu Metro.</p>
         </div>
-        <button onClick={() => setShowForm(true)} className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition-all shadow-md flex items-center gap-2">
+        <button onClick={() => setShowForm(true)} className="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition-all shadow-md flex items-center gap-2">
           <Plus size={18} /> Tạo chuyến mới
         </button>
       </div>
@@ -61,7 +61,7 @@ export default function AdminTripsPage() {
         <div className="p-4 border-b border-gray-100 flex gap-4 bg-gray-50">
           <div className="relative flex-1 max-w-md">
             <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-            <input type="text" placeholder="Tìm theo mã chuyến..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+            <input type="text" placeholder="Tìm theo mã chuyến..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
           </div>
           <input type="date" aria-label="Ngày chạy" value={date} onChange={e => setDate(e.target.value)} className="px-3 py-2 border border-gray-200 rounded-lg text-sm" />
         </div>
@@ -81,7 +81,7 @@ export default function AdminTripsPage() {
                 <tr key={t.id} className="hover:bg-gray-50/50 transition">
                   <td className="p-4">
                     <div className="flex items-center gap-3">
-                      <div className="bg-blue-50 p-2 rounded-lg text-blue-600"><TrainTrack size={18}/></div>
+                      <div className="bg-emerald-50 p-2 rounded-lg text-emerald-600"><TrainFront size={18}/></div>
                       <span className="font-bold text-gray-900">{t.trip_code}</span>
                     </div>
                   </td>
@@ -89,7 +89,7 @@ export default function AdminTripsPage() {
                     <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
                       <span className="px-2 py-0.5 bg-gray-100 rounded text-xs">Tuyến 3.1</span>
                       <ArrowRight size={14} className="text-gray-400" />
-                      {t.direction === 'OUTBOUND' ? <span className="text-blue-600 font-bold">Lượt đi</span> : <span className="text-amber-600 font-bold">Lượt về</span>}
+                      {t.direction === 'OUTBOUND' ? <span className="text-emerald-600 font-bold">Lượt đi</span> : <span className="text-amber-600 font-bold">Lượt về</span>}
                     </div>
                   </td>
                   <td className="p-4">
@@ -101,7 +101,7 @@ export default function AdminTripsPage() {
                   <td className="p-4">
                     <span className={`px-2.5 py-1 text-[11px] font-bold rounded-full ${
                       t.status === 'COMPLETED' ? 'bg-gray-100 text-gray-600' :
-                      t.status === 'RUNNING' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'
+                      t.status === 'RUNNING' ? 'bg-emerald-100 text-emerald-700' : 'bg-emerald-100 text-emerald-700'
                     }`}>
                       {t.status || 'SCHEDULED'}
                     </span>
@@ -124,22 +124,22 @@ export default function AdminTripsPage() {
             <form onSubmit={handleCreateTrip} className="p-6 space-y-4">
               <div>
                 <label className="block text-xs font-bold text-gray-700 mb-1">Mã chuyến</label>
-                <input required value={tripCode} onChange={e => setTripCode(e.target.value)} className="w-full border border-gray-200 p-3 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none" placeholder="VD: NHON-01" />
+                <input required value={tripCode} onChange={e => setTripCode(e.target.value)} className="w-full border border-gray-200 p-3 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="VD: NHON-01" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-gray-700 mb-1">Chiều chạy</label>
-                <select value={direction} onChange={e => setDirection(e.target.value as 'OUTBOUND' | 'INBOUND')} className="w-full border border-gray-200 p-3 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                <select value={direction} onChange={e => setDirection(e.target.value as 'OUTBOUND' | 'INBOUND')} className="w-full border border-gray-200 p-3 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
                   <option value="OUTBOUND">Đi (Outbound)</option>
                   <option value="INBOUND">Về (Inbound)</option>
                 </select>
               </div>
               <div>
                 <label className="block text-xs font-bold text-gray-700 mb-1">Giờ khởi hành</label>
-                <input required type="datetime-local" value={departureTime} onChange={e => setDepartureTime(e.target.value)} className="w-full border border-gray-200 p-3 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white" />
+                <input required type="datetime-local" value={departureTime} onChange={e => setDepartureTime(e.target.value)} className="w-full border border-gray-200 p-3 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none bg-white" />
               </div>
               <div className="pt-4 flex gap-3">
                 <button type="button" onClick={() => setShowForm(false)} className="flex-1 py-3 text-sm font-bold text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-xl transition">Hủy bỏ</button>
-                <button type="submit" className="flex-1 py-3 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition shadow-md">Lưu chuyến</button>
+                <button type="submit" className="flex-1 py-3 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition shadow-md">Lưu chuyến</button>
               </div>
             </form>
           </div>

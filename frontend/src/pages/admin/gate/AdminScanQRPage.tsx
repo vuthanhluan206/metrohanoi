@@ -3,7 +3,7 @@ import { useEffect, useState, useRef } from 'react';
 import { Html5Qrcode } from 'html5-qrcode';
 import { adminGateApi } from '../../../api/admin-gate.api';
 import { useLineStations } from '../../../hooks/useLineStations';
-import { Camera, MapPin, TrainTrack, ScanLine, CheckCircle2, XCircle } from 'lucide-react';
+import { Camera, MapPin, TrainFront, ScanLine, CheckCircle2, XCircle } from 'lucide-react';
 
 interface ScanLog {
   id: string;
@@ -34,7 +34,7 @@ export default function AdminScanQRPage() {
 
   useEffect(() => {
     let html5QrCode: Html5Qrcode | null = null;
-    
+
     // Đợi DOM render xong thẻ #qr-reader
     const initScanner = setTimeout(() => {
       html5QrCode = new Html5Qrcode("qr-reader");
@@ -50,7 +50,7 @@ export default function AdminScanQRPage() {
           isProcessingRef.current = true;
 
           const timestamp = new Date().toLocaleTimeString('vi-VN');
-          
+
           try {
             if (modeRef.current === 'check-in') {
               await adminGateApi.checkIn(decodedText, stationIdRef.current);
@@ -81,7 +81,7 @@ export default function AdminScanQRPage() {
     }, 100);
 
     // Cleanup khi rời trang Admin
-    return () => { 
+    return () => {
       clearTimeout(initScanner);
       if (html5QrCode && html5QrCode.isScanning) {
         html5QrCode.stop().then(() => html5QrCode?.clear()).catch(console.error);
@@ -102,7 +102,7 @@ export default function AdminScanQRPage() {
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
             <div className="grid grid-cols-2 gap-4 mb-6">
               <label className="bg-gray-50 p-4 rounded-xl border border-gray-100 block">
-                <span className="flex items-center gap-2 text-xs font-bold text-gray-500 uppercase mb-2"><TrainTrack size={16}/> Tuyến</span>
+                <span className="flex items-center gap-2 text-xs font-bold text-gray-500 uppercase mb-2"><TrainFront size={16}/> Tuyến</span>
                 <select value={lineId ?? ''} onChange={e => { setLineId(Number(e.target.value)); setStationId(null); }} className="w-full bg-white border border-gray-200 p-2.5 rounded-lg font-bold text-gray-900">
                   {lines.map(line => <option key={line.id} value={line.id}>{line.name}</option>)}
                 </select>
@@ -128,7 +128,7 @@ export default function AdminScanQRPage() {
               {/* Vùng chứa camera tự động scale theo class Tailwind */}
               <div id="qr-reader" className="w-full h-full max-w-lg flex justify-center items-center"></div>
             </div>
-            
+
             <div className={`mt-6 p-4 rounded-xl flex items-center justify-center gap-3 font-bold text-lg transition-colors duration-300 ${
               currentStatus.type === 'success' ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' :
               currentStatus.type === 'error' ? 'bg-red-100 text-red-700 border border-red-200' : 'bg-gray-50 text-gray-500 border border-gray-200'

@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/journeys.php';
+require_once __DIR__ . '/tickets.php';
 
 function scan_ticket(?string $fixedAction = null, bool $record = true): void
 {
@@ -67,7 +67,7 @@ function scan_ticket(?string $fixedAction = null, bool $record = true): void
         }
         // Không kiểm tra lại hạn vé: khách đã vào vẫn phải ra được.
     }
-    
+
     if(!$record){
         $conn-> rollback();
         respond(true, 'Vé hợp lệ. Chưa ghi nhận lượt vào hoặc ra ga.' ,[
@@ -98,10 +98,6 @@ function scan_ticket(?string $fixedAction = null, bool $record = true): void
         if( $conn->affected_rows !== 1){
             reject_transaction('Lượt đi đã kết thúc.');
         }
-        if($conn->affected_rows !== 1){
-            reject_transaction('Lượt đi đã kết thúc.');
-        } 
-
         if ($ticket['ticket_type'] === 'SINGLE'){
             execute_sql("UPDATE tickets SET status = 'USED', used_at = NOW() WHERE id = ?", [$ticket['id']]);
         } else {

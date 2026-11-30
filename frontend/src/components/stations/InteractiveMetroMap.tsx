@@ -44,21 +44,21 @@ export function InteractiveMetroMap({ stations, trains, selectedStation, onSelec
           <span className="w-2 h-2 rounded-full bg-green-500 animate-ping"></span> Real-time
         </span>
       </div>
-      
+
       <div className="w-full h-[450px] rounded-xl overflow-hidden border border-gray-200 z-0 relative">
         <MapContainer center={centerPosition} zoom={13} style={{ height: '100%', width: '100%', zIndex: 0 }}>
           <TileLayer
             attribution='&copy; Google Maps'
             url="https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}"
           />
-          
-          <Polyline positions={lineCoordinates} color="#3b82f6" weight={4} opacity={0.8} />
+
+          <Polyline positions={lineCoordinates} color="#047857" weight={4} opacity={0.8} />
 
           {/* VẼ CÁC GA */}
           {stations.map((station, idx) => (
-            <Marker 
-              key={idx} 
-              position={[station.lat, station.lng]} 
+            <Marker
+              key={idx}
+              position={[station.lat, station.lng]}
               icon={getStationIcon(selectedStation === station.name)}
               eventHandlers={{ click: () => onSelectStation(station.name) }}
             >
@@ -69,12 +69,12 @@ export function InteractiveMetroMap({ stations, trains, selectedStation, onSelec
           {/* VẼ TÀU CHẠY */}
           {trains.map((train) => {
             if (train.stationIndex >= stations.length) return null;
-            
+
             const currentStation = stations[train.stationIndex];
-            const nextIndex = train.direction === 'forward' 
+            const nextIndex = train.direction === 'forward'
               ? Math.min(train.stationIndex + 1, stations.length - 1)
               : Math.max(train.stationIndex - 1, 0);
-            
+
             const nextStation = stations[nextIndex];
             if (!currentStation || !nextStation) return null;
 
@@ -86,9 +86,9 @@ export function InteractiveMetroMap({ stations, trains, selectedStation, onSelec
             const angle = Math.atan2(dy, dx) * (180 / Math.PI);
 
             return (
-              <Marker 
-                key={train.id} 
-                position={[currentLat, currentLng]} 
+              <Marker
+                key={train.id}
+                position={[currentLat, currentLng]}
                 icon={getHanoiMetroIcon(angle)}
                 zIndexOffset={1000}
               >

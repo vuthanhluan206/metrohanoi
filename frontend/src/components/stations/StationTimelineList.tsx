@@ -20,7 +20,7 @@ export function StationTimelineList({ stations, trains, onSelectStation }: Props
       </div>
 
       <div className="pl-3 relative">
-        <div className="absolute top-4 bottom-8 left-[19px] w-[4px] bg-blue-100 z-0"></div>
+        <div className="absolute top-4 bottom-8 left-[19px] w-[4px] bg-emerald-100 z-0"></div>
 
         <div className="space-y-8 relative z-10">
           {stations.map((s: Station, index: number) => {
@@ -31,9 +31,9 @@ export function StationTimelineList({ stations, trains, onSelectStation }: Props
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <div className={`w-4 h-4 rounded-full transition-all duration-300 ${
-                      trainsAtStation.length > 0 ? 'bg-primary border-4 border-blue-200 scale-125' : 'bg-white border-2 border-blue-500'
+                      trainsAtStation.length > 0 ? 'bg-primary border-4 border-emerald-200 scale-125' : 'bg-white border-2 border-emerald-500'
                     }`}></div>
-                    
+
                     <div>
                       <span className={`font-bold text-sm block ${trainsAtStation.length > 0 ? 'text-primary font-extrabold' : 'text-gray-800'}`}>
                         {s.name}
@@ -42,16 +42,16 @@ export function StationTimelineList({ stations, trains, onSelectStation }: Props
                     </div>
                   </div>
 
-                  <button 
+                  <button
                     onClick={() => onSelectStation(s.name)}
-                    className="text-xs text-primary font-medium bg-blue-50 px-2.5 py-1 rounded-full flex items-center gap-1 hover:bg-blue-100"
+                    className="text-xs text-primary font-medium bg-emerald-50 px-2.5 py-1 rounded-full flex items-center gap-1 hover:bg-emerald-100"
                   >
                     <MapPin size={12} /> Vị trí
                   </button>
                 </div>
 
                 {trainsAtStation.map((train: ActiveTrain) => (
-                  <div 
+                  <div
                     key={train.id}
                     className="absolute -left-[5px] top-7 z-20 flex items-center gap-2 transition-all duration-500"
                     style={{ transform: `translateY(${train.progress * 0.28}px)` }}

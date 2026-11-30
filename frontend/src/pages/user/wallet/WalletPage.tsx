@@ -19,9 +19,9 @@ export default function WalletPage() {
       console.log('GET Balance API Response:', res); // Log kiểm tra response thực tế
 
       const resPayload = res.data || res;
-      const isSuccess = 
-        resPayload.success === true || 
-        resPayload.status === true || 
+      const isSuccess =
+        resPayload.success === true ||
+        resPayload.status === true ||
         resPayload.status === 200;
 
       if (isSuccess) {
@@ -88,16 +88,16 @@ export default function WalletPage() {
       console.log('TOPUP API Response:', res); // Log kiểm tra sau nạp
 
       const resPayload = res.data || res;
-      const isSuccess = 
-        resPayload.success === true || 
-        resPayload.status === true || 
+      const isSuccess =
+        resPayload.success === true ||
+        resPayload.status === true ||
         resPayload.status === 200 ||
         resPayload.status === 201;
 
       if (isSuccess) {
         alert(`Nạp thành công ${numAmount.toLocaleString('vi-VN')}đ vào ví!`);
         setAmount('');
-        
+
         // Gọi lại hàm lấy số dư mới từ DB
         await fetchBalance();
       } else {
@@ -119,8 +119,8 @@ export default function WalletPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-200 flex justify-center items-center">
-      <div className="w-full max-w-md bg-white min-h-screen flex flex-col relative pb-28 shadow-xl">
+    <div className="min-h-dvh bg-gray-200 flex justify-center items-center">
+      <div className="w-full max-w-3xl lg:max-w-5xl bg-white min-h-dvh flex flex-col relative pb-28 shadow-xl">
 
         {/* Header */}
         <div className="px-4 py-4 flex items-center gap-3 sticky top-0 z-10 bg-white border-b border-gray-100">
@@ -132,7 +132,7 @@ export default function WalletPage() {
 
         <div className="px-4 mt-4">
           {/* Card Số Dư Realtime */}
-          <div className="bg-linear-to-r from-blue-600 to-blue-500 rounded-2xl p-5 text-white shadow-lg shadow-blue-500/30 mb-6">
+          <div className="bg-linear-to-r from-emerald-600 to-emerald-500 rounded-2xl p-5 text-white shadow-lg shadow-emerald-500/30 mb-6">
             <div className="flex items-center gap-2 mb-2 opacity-90">
               <Wallet size={18} />
               <span className="text-sm font-medium">Số dư khả dụng</span>
@@ -150,8 +150,8 @@ export default function WalletPage() {
                 key={val}
                 onClick={() => setAmount(val)}
                 className={`py-2 rounded-xl text-sm font-bold border transition ${
-                  Number(amount) === val 
-                    ? 'bg-blue-50 border-blue-500 text-blue-600' 
+                  Number(amount) === val
+                    ? 'bg-emerald-50 border-emerald-500 text-emerald-600'
                     : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
                 }`}
               >
@@ -161,17 +161,17 @@ export default function WalletPage() {
           </div>
 
           <div className="flex gap-2 mb-8">
-            <input 
-              type="number" 
-              placeholder="Nhập số tiền khác..." 
+            <input
+              type="number"
+              placeholder="Nhập số tiền khác..."
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-500"
+              className="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-emerald-500"
             />
-            <button 
+            <button
               onClick={handleTopUp}
               disabled={isSubmitting}
-              className={`bg-blue-600 text-white px-5 rounded-xl font-bold flex items-center gap-2 hover:bg-blue-700 transition active:scale-95 ${
+              className={`bg-emerald-600 text-white px-5 rounded-xl font-bold flex items-center gap-2 hover:bg-emerald-700 transition active:scale-95 ${
                 isSubmitting ? 'opacity-50 cursor-not-allowed' : ''
               }`}
             >
