@@ -74,7 +74,7 @@ export default function AdminTicketsPage() {
       <div className="flex flex-wrap justify-between items-end gap-3 mb-6">
         <div>
           <h2 className="text-2xl font-bold text-gray-900">Quản lý Vé Tàu</h2>
-          <p className="text-sm text-gray-500 mt-1">Theo dõi vé phát hành, trạng thái và hạn sử dụng.</p>
+          <p className="text-sm text-gray-500 mt-1 max-sm:hidden">Theo dõi vé phát hành, trạng thái và hạn sử dụng.</p>
         </div>
         <button
           onClick={fetchTickets}

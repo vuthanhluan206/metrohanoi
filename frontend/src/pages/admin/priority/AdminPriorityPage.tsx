@@ -87,7 +87,7 @@ export default function AdminPriorityPage() {
     <div className="font-sans">
       <div className="mb-6">
         <h2 className="text-2xl font-bold text-gray-900">Duyệt Hồ Sơ Ưu Tiên</h2>
-        <p className="text-sm text-gray-500 mt-1">Quản lý và xét duyệt giấy tờ ưu tiên của hành khách</p>
+        <p className="text-sm text-gray-500 mt-1 max-sm:hidden">Quản lý và xét duyệt giấy tờ ưu tiên của hành khách</p>
       </div>
 
       <div>

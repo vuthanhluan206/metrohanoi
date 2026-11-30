@@ -54,9 +54,9 @@ export default function AdminReportsPage() {
 
   return (
     <div className="max-w-6xl mx-auto">
-      <h2 className="text-2xl font-bold mb-6 text-gray-800">Thống kê & Báo cáo doanh thu</h2>
+      <h2 className="text-2xl font-bold mb-3 sm:mb-6 text-gray-800">Thống kê & Báo cáo doanh thu</h2>
 
-      <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-6 grid grid-cols-1 sm:grid-cols-2 xl:flex xl:flex-wrap gap-4 items-end">
+      <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-4 sm:mb-6 grid grid-cols-2 xl:flex xl:flex-wrap gap-3 sm:gap-4 items-end">
 
         <div>
            <label className="block text-xs font-bold text-gray-600 mb-1">Từ ngày</label>
@@ -91,7 +91,7 @@ export default function AdminReportsPage() {
           </select>
         </div>
 
-        <div className="flex flex-wrap items-end gap-3 sm:col-span-2 xl:ml-auto">
+        <div className="flex flex-wrap items-end gap-3 col-span-2 xl:ml-auto">
           <div className="flex-1 min-w-40">
             <label className="block text-xs font-bold text-gray-600 mb-1">Nhóm hiển thị</label>
             <select value={groupBy} onChange={(e) => setGroupBy(e.target.value as ReportGroupBy)}

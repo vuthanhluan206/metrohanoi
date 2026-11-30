@@ -74,15 +74,15 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {statsCards.map(({ label, value, icon: Icon, accent }) => (
-          <div key={label} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+          <div key={label} className="rounded-2xl border border-gray-100 bg-white p-3 sm:p-5 shadow-sm">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-sm text-gray-500">{label}</p>
-                <p className="mt-2 text-2xl font-bold text-gray-900 break-words">{value}</p>
+                <p className="mt-1 sm:mt-2 text-lg sm:text-2xl font-bold text-gray-900 break-words">{value}</p>
               </div>
-              <div className={`rounded-xl p-3 ${accent}`}><Icon size={20} /></div>
+              <div className={`hidden sm:block rounded-xl p-3 ${accent}`}><Icon size={20} /></div>
             </div>
           </div>
         ))}

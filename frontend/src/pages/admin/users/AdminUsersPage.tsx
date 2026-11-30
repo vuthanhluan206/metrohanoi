@@ -33,7 +33,7 @@ export default function AdminUsersPage() {
     <div className="h-full flex flex-col font-sans">
       <div className="mb-6">
         <h2 className="text-2xl font-bold text-gray-900">Quản lý Khách hàng</h2>
-        <p className="text-sm text-gray-500 mt-1">Danh sách tài khoản, số dư ví và định danh.</p>
+        <p className="text-sm text-gray-500 mt-1 max-sm:hidden">Danh sách tài khoản, số dư ví và định danh.</p>
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-gray-200 flex-1 flex flex-col overflow-hidden">

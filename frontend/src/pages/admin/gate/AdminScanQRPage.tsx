@@ -95,23 +95,23 @@ export default function AdminScanQRPage() {
 
   return (
     <div className="h-full flex flex-col font-sans">
-      <div className="mb-6">
+      <div className="mb-3 sm:mb-6">
         <h2 className="text-2xl font-bold text-gray-900">Cổng Quét Vé Điện Tử</h2>
-        <p className="text-sm text-gray-500 mt-1">Hệ thống kiểm soát ra vào ga (Turnstile) tự động.</p>
+        <p className="text-sm text-gray-500 mt-1 max-sm:hidden">Hệ thống kiểm soát ra vào ga (Turnstile) tự động.</p>
       </div>
 
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* CỘT TRÁI: ĐIỀU KHIỂN & CAMERA */}
         <div className="min-w-0 lg:col-span-2 space-y-6">
           <div className="bg-white p-3 sm:p-6 rounded-2xl shadow-sm border border-gray-200">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-              <label className="bg-gray-50 p-4 rounded-xl border border-gray-100 block min-w-0">
+            <div className="grid grid-cols-2 gap-2 sm:gap-4 mb-3 sm:mb-6">
+              <label className="bg-gray-50 p-2 sm:p-4 rounded-xl border border-gray-100 block min-w-0">
                 <span className="flex items-center gap-2 text-xs font-bold text-gray-500 uppercase mb-2"><TrainFront size={16}/> Tuyến</span>
                 <select value={lineId ?? ''} onChange={e => { setLineId(Number(e.target.value)); setStationId(null); }} className="w-full bg-white border border-gray-200 p-2.5 rounded-lg font-bold text-gray-900">
                   {lines.map(line => <option key={line.id} value={line.id}>{line.name}</option>)}
                 </select>
               </label>
-              <label className="bg-gray-50 p-4 rounded-xl border border-gray-100 block min-w-0">
+              <label className="bg-gray-50 p-2 sm:p-4 rounded-xl border border-gray-100 block min-w-0">
                 <span className="flex items-center gap-2 text-xs font-bold text-gray-500 uppercase mb-2"><MapPin size={16}/> Ga hiện tại</span>
                 <select value={stationId} onChange={e => setStationId(Number(e.target.value))} className="w-full bg-white border border-gray-200 p-2.5 rounded-lg font-bold text-gray-900">
                   {stations.map(station => <option key={station.id} value={station.id}>{station.name}</option>)}
@@ -119,11 +119,11 @@ export default function AdminScanQRPage() {
               </label>
             </div>
 
-            <div className="flex flex-col min-[480px]:flex-row gap-1 bg-gray-100 p-1.5 rounded-xl mb-6">
-              <button onClick={() => setMode('check-in')} className={`flex-1 py-3 px-2 rounded-lg font-bold text-sm transition-all flex justify-center items-center gap-2 ${mode === 'check-in' ? 'bg-emerald-500 text-white shadow-md' : 'text-gray-500 hover:text-gray-700'}`}>
+            <div className="flex gap-1 bg-gray-100 p-1.5 rounded-xl mb-3 sm:mb-6">
+              <button onClick={() => setMode('check-in')} className={`flex-1 py-2 sm:py-3 px-1 sm:px-2 rounded-lg font-bold text-xs sm:text-sm transition-all flex justify-center items-center gap-2 ${mode === 'check-in' ? 'bg-emerald-500 text-white shadow-md' : 'text-gray-500 hover:text-gray-700'}`}>
                 <ScanLine size={18} /> CỬA VÀO (Check-in)
               </button>
-              <button onClick={() => setMode('check-out')} className={`flex-1 py-3 px-2 rounded-lg font-bold text-sm transition-all flex justify-center items-center gap-2 ${mode === 'check-out' ? 'bg-amber-500 text-white shadow-md' : 'text-gray-500 hover:text-gray-700'}`}>
+              <button onClick={() => setMode('check-out')} className={`flex-1 py-2 sm:py-3 px-1 sm:px-2 rounded-lg font-bold text-xs sm:text-sm transition-all flex justify-center items-center gap-2 ${mode === 'check-out' ? 'bg-amber-500 text-white shadow-md' : 'text-gray-500 hover:text-gray-700'}`}>
                 <ScanLine size={18} /> CỬA RA (Check-out)
               </button>
             </div>
@@ -133,7 +133,7 @@ export default function AdminScanQRPage() {
               <div id="qr-reader" className="w-full max-w-lg"></div>
             </div>
 
-            <div className={`mt-6 p-4 rounded-xl flex items-center justify-center gap-3 font-bold text-base sm:text-lg text-center transition-colors duration-300 ${
+            <div className={`mt-3 sm:mt-6 p-3 sm:p-4 rounded-xl flex items-center justify-center gap-3 font-bold text-base sm:text-lg text-center transition-colors duration-300 ${
               currentStatus.type === 'success' ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' :
               currentStatus.type === 'error' ? 'bg-red-100 text-red-700 border border-red-200' : 'bg-gray-50 text-gray-500 border border-gray-200'
             }`}>

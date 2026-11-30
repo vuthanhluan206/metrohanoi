@@ -50,7 +50,7 @@ export default function AdminTripsPage() {
       <div className="flex flex-wrap justify-between items-end gap-3 mb-6">
         <div>
           <h2 className="text-2xl font-bold text-gray-900">Điều hành chuyến tàu</h2>
-          <p className="text-sm text-gray-500 mt-1">Lên lịch, giám sát lộ trình và trạng thái các đoàn tàu Metro.</p>
+          <p className="text-sm text-gray-500 mt-1 max-sm:hidden">Lên lịch, giám sát lộ trình và trạng thái các đoàn tàu Metro.</p>
         </div>
         <button onClick={() => setShowForm(true)} className="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition-all shadow-md flex items-center gap-2">
           <Plus size={18} /> Tạo chuyến mới

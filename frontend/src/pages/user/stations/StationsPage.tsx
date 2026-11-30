@@ -38,9 +38,9 @@ export default function Stations() {
   };
 
   return (
-    <div className="min-h-dvh bg-gray-200 pt-6 pb-28">
-      <div className="bg-white min-h-dvh rounded-t-[32px] shadow-[0_-8px_30px_rgba(0,0,0,0.12)] px-4 pt-3 relative">
-        <div className="w-full flex justify-center mb-5">
+    <div className="min-h-dvh bg-gray-200 sm:pt-6 sm:pb-28">
+      <div className="bg-white min-h-dvh sm:rounded-t-[32px] shadow-[0_-8px_30px_rgba(0,0,0,0.12)] px-3 sm:px-4 pt-3 pb-4 relative">
+        <div className="w-full hidden sm:flex justify-center mb-5">
           <div className="w-12 h-1.5 bg-gray-300 rounded-full"></div>
         </div>
 

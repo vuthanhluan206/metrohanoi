@@ -70,11 +70,11 @@ export default function ProfilePage() {
   return (
     <div className="min-h-dvh bg-gray-50 pb-24 max-w-3xl lg:max-w-5xl mx-auto shadow-lg relative">
       {/* Header Profile */}
-      <div className="bg-primary pt-10 pb-16 px-6 text-white rounded-b-[36px] text-center relative">
-        <div className="w-32 h-32 sm:w-40 sm:h-40 overflow-hidden bg-white/20 rounded-full mx-auto mb-4 flex items-center justify-center border-4 border-white/70 shadow-lg">
+      <div className="bg-primary pt-5 sm:pt-10 pb-12 sm:pb-16 px-4 sm:px-6 text-white rounded-b-[36px] text-center relative">
+        <div className="w-24 h-24 sm:w-40 sm:h-40 overflow-hidden bg-white/20 rounded-full mx-auto mb-3 sm:mb-4 flex items-center justify-center border-4 border-white/70 shadow-lg">
           {user?.avatar_url
             ? <img src={user.avatar_url} alt="Ảnh đại diện" className="w-full h-full object-cover" />
-            : <User className="w-16 h-16 sm:w-20 sm:h-20 text-white" />}
+            : <User className="w-12 h-12 sm:w-20 sm:h-20 text-white" />}
         </div>
         <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={selectAvatar} className="hidden" aria-label="Chọn ảnh đại diện" disabled={savingAvatar} />
         <div className="flex flex-wrap justify-center gap-3 mb-3 text-xs">

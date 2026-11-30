@@ -44,8 +44,8 @@ export default function Home() {
 
   return (
     <div className="relative bg-gray-50 pb-8">
-      <div className="bg-primary pt-10 pb-20 px-4 text-white rounded-b-[40px] relative">
-        <div className="flex justify-between items-center mb-6">
+      <div className="bg-primary pt-5 sm:pt-10 pb-16 sm:pb-20 px-4 text-white rounded-b-[40px] relative">
+        <div className="flex justify-between items-center mb-4 sm:mb-6">
           <div>
             <p className="text-sm opacity-90">Chào buổi chiều</p>
             <h1 className="text-xl font-bold">{userName}</h1>
@@ -55,7 +55,7 @@ export default function Home() {
           </button>
         </div>
 
-        <div className="relative w-full h-40 sm:h-56 lg:h-72 overflow-hidden rounded-xl shadow-inner">
+        <div className="relative w-full h-28 sm:h-56 lg:h-72 overflow-hidden rounded-xl shadow-inner">
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/3/31/A_train_of_line_3%2C_Hanoi_Metro.jpg"
             alt="Đoàn tàu tuyến 3 Hà Nội Metro"

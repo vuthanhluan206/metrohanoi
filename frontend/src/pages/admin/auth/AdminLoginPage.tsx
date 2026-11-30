@@ -70,7 +70,7 @@ export default function AdminLoginPage() {
 
           <div className="relative z-10 mt-6 md:mt-16 md:mb-8">
             <h2 className="text-2xl md:text-3xl font-bold mb-2 md:mb-4 leading-tight">Cổng Quản Trị<br/>Nội Bộ</h2>
-            <p className="text-emerald-100 text-sm font-medium leading-relaxed">
+            <p className="hidden md:block text-emerald-100 text-sm font-medium leading-relaxed">
               Môi trường làm việc an toàn dành riêng cho nhân viên và ban quản lý vận hành đường sắt đô thị Hà Nội.
             </p>
           </div>

@@ -68,9 +68,9 @@ export default function QRPage() {
           <span className="font-bold text-sm">Nhổn - Ga Hà Nội</span>
         </div>
 
-        <div className="flex-1 px-3 sm:px-5 pt-6 flex flex-col items-center relative">
+        <div className="flex-1 px-3 sm:px-5 pt-3 sm:pt-6 flex flex-col items-center relative">
           <>
-              <div className="flex items-center justify-center gap-6 mb-4 w-full">
+              <div className="flex items-center justify-center gap-6 mb-2 sm:mb-4 w-full">
                 <div className="flex items-center text-primary font-bold text-lg">
                   <span className="text-red-500 text-3xl font-black mr-1 tracking-tighter">M</span>
                   <div className="flex flex-col leading-none">
@@ -99,14 +99,14 @@ export default function QRPage() {
 
                   return (
                     <div className="w-full flex flex-col items-center">
-                      <div className="flex items-center w-full justify-between mb-4">
+                      <div className="flex items-center w-full justify-between mb-2 sm:mb-4">
                         <button onClick={handlePrev} disabled={currentIndex === 0} className={`p-2 rounded-full ${currentIndex === 0 ? 'text-gray-200' : 'text-gray-600 hover:bg-gray-100 cursor-pointer'}`}><ChevronLeft size={28} /></button>
                         <div className="w-56 max-w-full aspect-square min-w-0 bg-white p-3 rounded-xl shadow-md border border-gray-100 flex items-center justify-center"><QRCodeSVG value={qrValue} size={196} className="w-full h-auto" title="Mã QR vé" /></div>
                         <button onClick={handleNext} disabled={currentIndex === tickets.length - 1} className={`p-2 rounded-full ${currentIndex === tickets.length - 1 ? 'text-gray-200' : 'text-gray-600 hover:bg-gray-100 cursor-pointer'}`}><ChevronRight size={28} /></button>
                       </div>
                       {tickets.length > 1 && <div className="text-xs font-bold text-primary mb-2">Vé {currentIndex + 1} / {tickets.length}</div>}
-                      <p className="text-gray-400 text-xs text-center px-4 mb-6">Áp mã này vào cổng xoay. Không đưa mã cho người khác.</p>
-                      <div className="w-full max-w-md text-sm flex flex-col gap-3.5 mt-2">
+                      <p className="text-gray-400 text-xs text-center px-4 mb-3 sm:mb-6">Áp mã này vào cổng xoay. Không đưa mã cho người khác.</p>
+                      <div className="w-full max-w-md text-sm flex flex-col gap-2 sm:gap-3.5 sm:mt-2">
                         <div className="text-center font-bold text-base text-gray-800 mb-1">{ticket.ticket_type_name || 'Vé đi tàu'}</div>
                         <div className="flex justify-between items-center"><span className="text-gray-500">Mã vé</span><span className="font-bold text-gray-800">{codeStr}</span></div>
                         <div className="flex justify-between items-center"><span className="text-gray-500">Ngày hết hạn</span><span className="font-bold text-[#ff5a00]">{ticket.expires_at ? new Date(ticket.expires_at).toLocaleDateString('vi-VN') : 'Trong ngày'}</span></div>
@@ -118,7 +118,7 @@ export default function QRPage() {
           </>
         </div>
 
-        <div className="px-5 mt-auto flex gap-3 pt-6">
+        <div className="px-5 mt-auto flex gap-3 pt-3 sm:pt-6">
           <button onClick={() => navigate(-1)} className="flex-1 py-3.5 bg-white border border-gray-200 text-gray-600 rounded-xl font-bold shadow-sm hover:bg-gray-50 cursor-pointer">Trở về</button>
           <button onClick={() => navigate('/user/tickets/buy')} className="flex-1 py-3.5 bg-primary text-white rounded-xl font-bold shadow-lg shadow-emerald-200 cursor-pointer">Mua thêm vé</button>
         </div>
