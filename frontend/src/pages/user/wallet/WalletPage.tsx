@@ -137,7 +137,7 @@ export default function WalletPage() {
               <Wallet size={18} />
               <span className="text-sm font-medium">Số dư khả dụng</span>
             </div>
-            <h2 className="text-3xl font-black">
+            <h2 className="text-3xl font-black break-words">
               {loading ? '---' : `${balance.toLocaleString('vi-VN')} đ`}
             </h2>
           </div>
@@ -160,18 +160,18 @@ export default function WalletPage() {
             ))}
           </div>
 
-          <div className="flex gap-2 mb-8">
+          <div className="flex flex-col min-[360px]:flex-row gap-2 mb-8">
             <input
               type="number"
               placeholder="Nhập số tiền khác..."
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-emerald-500"
+              className="min-w-0 flex-1 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-emerald-500"
             />
             <button
               onClick={handleTopUp}
               disabled={isSubmitting}
-              className={`bg-emerald-600 text-white px-5 rounded-xl font-bold flex items-center gap-2 hover:bg-emerald-700 transition active:scale-95 ${
+              className={`bg-emerald-600 text-white px-5 py-3 rounded-xl font-bold flex shrink-0 items-center justify-center gap-2 hover:bg-emerald-700 transition active:scale-95 ${
                 isSubmitting ? 'opacity-50 cursor-not-allowed' : ''
               }`}
             >

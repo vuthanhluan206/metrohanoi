@@ -54,7 +54,7 @@ export default function AdminUsersPage() {
           {loading ? (
             <div className="p-10 text-center text-gray-500">Đang tải dữ liệu...</div>
           ) : (
-            <table className="w-full text-left border-collapse">
+            <table className="admin-table w-full text-left border-collapse">
               <thead className="bg-white sticky top-0 shadow-sm">
                 <tr className="text-[11px] font-bold text-gray-400 uppercase tracking-wider border-b border-gray-200">
                   <th className="p-4">Khách hàng</th>
@@ -66,7 +66,7 @@ export default function AdminUsersPage() {
               <tbody className="divide-y divide-gray-100">
                 {filteredUsers.map(user => (
                   <tr key={user.id} className="hover:bg-gray-50">
-                    <td className="p-4">
+                    <td className="p-4" data-label="Khách hàng">
                       <div className="flex items-center gap-3">
                         <UserCircle size={32} className="text-gray-300" />
                         <div>
@@ -75,17 +75,19 @@ export default function AdminUsersPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="p-4">
+                    <td className="p-4" data-label="Số dư ví">
                       <div className="flex items-center gap-2 font-bold text-emerald-600">
                         <Wallet size={16} />
                         {Number(user.wallet_balance).toLocaleString('vi-VN')} đ
                       </div>
                     </td>
-                    <td className="p-4 text-sm text-gray-600 flex items-center gap-2">
-                       <Calendar size={14} className="text-gray-400"/>
-                       {new Date(user.created_at).toLocaleDateString('vi-VN')}
+                    <td className="p-4 text-sm text-gray-600" data-label="Ngày đăng ký">
+                      <div className="flex items-center gap-2">
+                        <Calendar size={14} className="text-gray-400"/>
+                        {new Date(user.created_at).toLocaleDateString('vi-VN')}
+                      </div>
                     </td>
-                    <td className="p-4">
+                    <td className="p-4" data-label="Hành động">
                       <button className="text-emerald-600 text-xs font-bold hover:underline">Chi tiết</button>
                     </td>
                   </tr>

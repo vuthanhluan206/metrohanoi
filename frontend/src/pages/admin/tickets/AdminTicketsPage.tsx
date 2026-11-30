@@ -71,7 +71,7 @@ export default function AdminTicketsPage() {
 
   return (
     <div className="h-full flex flex-col font-sans">
-      <div className="flex justify-between items-end mb-6">
+      <div className="flex flex-wrap justify-between items-end gap-3 mb-6">
         <div>
           <h2 className="text-2xl font-bold text-gray-900">Quản lý Vé Tàu</h2>
           <p className="text-sm text-gray-500 mt-1">Theo dõi vé phát hành, trạng thái và hạn sử dụng.</p>
@@ -102,7 +102,7 @@ export default function AdminTicketsPage() {
           {loading ? (
             <div className="p-10 text-center text-gray-400 font-medium text-sm">Đang tải dữ liệu vé...</div>
           ) : (
-            <table className="w-full text-left border-collapse">
+            <table className="admin-table w-full text-left border-collapse">
               <thead className="bg-white sticky top-0 shadow-sm z-10">
                 <tr className="text-[11px] font-bold text-gray-400 uppercase tracking-wider border-b border-gray-200">
                   <th className="p-4">Mã Vé (QR)</th>
@@ -115,7 +115,7 @@ export default function AdminTicketsPage() {
               <tbody className="divide-y divide-gray-100">
                 {filteredTickets.map(ticket => (
                   <tr key={ticket.id} className="hover:bg-gray-50/50 transition">
-                    <td className="p-4">
+                    <td className="p-4" data-label="Mã vé">
                       <div className="flex items-center gap-2 font-mono text-xs font-bold text-gray-800">
                         <Ticket size={16} className="text-emerald-600 shrink-0"/>
                         <span title={ticket.qr_code}>
@@ -123,16 +123,17 @@ export default function AdminTicketsPage() {
                         </span>
                       </div>
                     </td>
-                    <td className="p-4">
+                    <td className="p-4" data-label="Khách hàng">
                       <div className="flex items-center gap-2 text-sm font-bold text-gray-900">
                         <User size={16} className="text-gray-400"/>
                         {ticket.fullname || ticket.user_name || 'Khách vãng lai'}
                       </div>
                     </td>
-                    <td className="p-4 text-sm font-black text-emerald-600">
+                    <td className="p-4 whitespace-nowrap text-sm font-black text-emerald-600" data-label="Giá bán">
                       {ticket.purchase_price ? `${Number(ticket.purchase_price).toLocaleString('vi-VN')} đ` : '0 đ'}
                     </td>
-                    <td className="p-4 text-xs text-gray-500 space-y-0.5">
+                    <td className="p-4 text-xs text-gray-500" data-label="Thời hạn">
+                      <div className="space-y-0.5">
                       <p className="flex items-center gap-1">
                         <Clock size={12} className="text-gray-400"/>
                         Từ: {ticket.valid_from ? new Date(ticket.valid_from).toLocaleDateString('vi-VN') : '---'}
@@ -141,8 +142,9 @@ export default function AdminTicketsPage() {
                         <Clock size={12}/>
                         Đến: {ticket.expires_at ? new Date(ticket.expires_at).toLocaleDateString('vi-VN') : '---'}
                       </p>
+                      </div>
                     </td>
-                    <td className="p-4">
+                    <td className="p-4" data-label="Trạng thái">
                       <span className={`px-2.5 py-1 text-[11px] font-bold rounded-full ${
                         ticket.status === 'USED'
                           ? 'bg-gray-100 text-gray-500'

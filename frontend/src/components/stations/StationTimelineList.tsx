@@ -28,9 +28,9 @@ export function StationTimelineList({ stations, trains, onSelectStation }: Props
 
             return (
               <div key={index} className="relative">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className={`w-4 h-4 rounded-full transition-all duration-300 ${
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-4">
+                    <div className={`w-4 h-4 shrink-0 rounded-full transition-all duration-300 ${
                       trainsAtStation.length > 0 ? 'bg-primary border-4 border-emerald-200 scale-125' : 'bg-white border-2 border-emerald-500'
                     }`}></div>
 
@@ -44,7 +44,7 @@ export function StationTimelineList({ stations, trains, onSelectStation }: Props
 
                   <button
                     onClick={() => onSelectStation(s.name)}
-                    className="text-xs text-primary font-medium bg-emerald-50 px-2.5 py-1 rounded-full flex items-center gap-1 hover:bg-emerald-100"
+                    className="shrink-0 text-xs text-primary font-medium bg-emerald-50 px-2.5 py-1 rounded-full flex items-center gap-1 hover:bg-emerald-100"
                   >
                     <MapPin size={12} /> Vị trí
                   </button>

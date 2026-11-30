@@ -45,7 +45,7 @@ export function InteractiveMetroMap({ stations, trains, selectedStation, onSelec
         </span>
       </div>
 
-      <div className="w-full h-[450px] rounded-xl overflow-hidden border border-gray-200 z-0 relative">
+      <div className="w-full h-[clamp(16rem,60dvh,450px)] rounded-xl overflow-hidden border border-gray-200 z-0 relative">
         <MapContainer center={centerPosition} zoom={13} style={{ height: '100%', width: '100%', zIndex: 0 }}>
           <TileLayer
             attribution='&copy; Google Maps'

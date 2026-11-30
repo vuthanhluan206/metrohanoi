@@ -43,7 +43,11 @@ export default function AdminScanQRPage() {
         { facingMode: "environment" }, // Ưu tiên camera sau (nếu dùng thiết bị di động/tablet)
         {
           fps: 10,
-          qrbox: { width: 250, height: 250 }
+          // Khung quét co theo kích thước camera thực tế
+          qrbox: (width: number, height: number) => {
+            const size = Math.max(50, Math.min(250, Math.floor(Math.min(width, height) * 0.8)));
+            return { width: size, height: size };
+          }
         },
         async (decodedText) => {
           if (isProcessingRef.current) return;
@@ -98,16 +102,16 @@ export default function AdminScanQRPage() {
 
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* CỘT TRÁI: ĐIỀU KHIỂN & CAMERA */}
-        <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-            <div className="grid grid-cols-2 gap-4 mb-6">
-              <label className="bg-gray-50 p-4 rounded-xl border border-gray-100 block">
+        <div className="min-w-0 lg:col-span-2 space-y-6">
+          <div className="bg-white p-3 sm:p-6 rounded-2xl shadow-sm border border-gray-200">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <label className="bg-gray-50 p-4 rounded-xl border border-gray-100 block min-w-0">
                 <span className="flex items-center gap-2 text-xs font-bold text-gray-500 uppercase mb-2"><TrainFront size={16}/> Tuyến</span>
                 <select value={lineId ?? ''} onChange={e => { setLineId(Number(e.target.value)); setStationId(null); }} className="w-full bg-white border border-gray-200 p-2.5 rounded-lg font-bold text-gray-900">
                   {lines.map(line => <option key={line.id} value={line.id}>{line.name}</option>)}
                 </select>
               </label>
-              <label className="bg-gray-50 p-4 rounded-xl border border-gray-100 block">
+              <label className="bg-gray-50 p-4 rounded-xl border border-gray-100 block min-w-0">
                 <span className="flex items-center gap-2 text-xs font-bold text-gray-500 uppercase mb-2"><MapPin size={16}/> Ga hiện tại</span>
                 <select value={stationId} onChange={e => setStationId(Number(e.target.value))} className="w-full bg-white border border-gray-200 p-2.5 rounded-lg font-bold text-gray-900">
                   {stations.map(station => <option key={station.id} value={station.id}>{station.name}</option>)}
@@ -115,21 +119,21 @@ export default function AdminScanQRPage() {
               </label>
             </div>
 
-            <div className="flex bg-gray-100 p-1.5 rounded-xl mb-6">
-              <button onClick={() => setMode('check-in')} className={`flex-1 py-3 rounded-lg font-bold text-sm transition-all flex justify-center items-center gap-2 ${mode === 'check-in' ? 'bg-emerald-500 text-white shadow-md' : 'text-gray-500 hover:text-gray-700'}`}>
+            <div className="flex flex-col min-[480px]:flex-row gap-1 bg-gray-100 p-1.5 rounded-xl mb-6">
+              <button onClick={() => setMode('check-in')} className={`flex-1 py-3 px-2 rounded-lg font-bold text-sm transition-all flex justify-center items-center gap-2 ${mode === 'check-in' ? 'bg-emerald-500 text-white shadow-md' : 'text-gray-500 hover:text-gray-700'}`}>
                 <ScanLine size={18} /> CỬA VÀO (Check-in)
               </button>
-              <button onClick={() => setMode('check-out')} className={`flex-1 py-3 rounded-lg font-bold text-sm transition-all flex justify-center items-center gap-2 ${mode === 'check-out' ? 'bg-amber-500 text-white shadow-md' : 'text-gray-500 hover:text-gray-700'}`}>
+              <button onClick={() => setMode('check-out')} className={`flex-1 py-3 px-2 rounded-lg font-bold text-sm transition-all flex justify-center items-center gap-2 ${mode === 'check-out' ? 'bg-amber-500 text-white shadow-md' : 'text-gray-500 hover:text-gray-700'}`}>
                 <ScanLine size={18} /> CỬA RA (Check-out)
               </button>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden border-4 border-gray-100 bg-gray-50 flex justify-center items-center min-h-[350px]">
+            <div className="relative rounded-2xl overflow-hidden border-4 border-gray-100 bg-gray-50 flex justify-center items-center min-h-64 sm:min-h-[350px]">
               {/* Vùng chứa camera tự động scale theo class Tailwind */}
-              <div id="qr-reader" className="w-full h-full max-w-lg flex justify-center items-center"></div>
+              <div id="qr-reader" className="w-full max-w-lg"></div>
             </div>
 
-            <div className={`mt-6 p-4 rounded-xl flex items-center justify-center gap-3 font-bold text-lg transition-colors duration-300 ${
+            <div className={`mt-6 p-4 rounded-xl flex items-center justify-center gap-3 font-bold text-base sm:text-lg text-center transition-colors duration-300 ${
               currentStatus.type === 'success' ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' :
               currentStatus.type === 'error' ? 'bg-red-100 text-red-700 border border-red-200' : 'bg-gray-50 text-gray-500 border border-gray-200'
             }`}>
@@ -159,8 +163,8 @@ export default function AdminScanQRPage() {
                   <div className={`mt-0.5 p-1.5 rounded-full ${log.status === 'success' ? 'bg-emerald-100 text-emerald-600' : 'bg-red-100 text-red-600'}`}>
                     {log.status === 'success' ? <CheckCircle2 size={16}/> : <XCircle size={16}/>}
                   </div>
-                  <div className="flex-1">
-                    <p className="text-sm font-bold text-gray-900 truncate max-w-[200px]">{log.code}</p>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-bold text-gray-900 truncate">{log.code}</p>
                     <p className={`text-xs font-semibold mt-0.5 ${log.status === 'success' ? 'text-emerald-600' : 'text-red-600'}`}>{log.message}</p>
                   </div>
                   <span className="text-[10px] font-bold text-gray-400">{log.time}</span>

@@ -47,7 +47,7 @@ export default function AdminTripsPage() {
 
   return (
     <div className="h-full flex flex-col font-sans relative">
-      <div className="flex justify-between items-end mb-6">
+      <div className="flex flex-wrap justify-between items-end gap-3 mb-6">
         <div>
           <h2 className="text-2xl font-bold text-gray-900">Điều hành chuyến tàu</h2>
           <p className="text-sm text-gray-500 mt-1">Lên lịch, giám sát lộ trình và trạng thái các đoàn tàu Metro.</p>
@@ -58,8 +58,8 @@ export default function AdminTripsPage() {
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex-1 flex flex-col">
-        <div className="p-4 border-b border-gray-100 flex gap-4 bg-gray-50">
-          <div className="relative flex-1 max-w-md">
+        <div className="p-4 border-b border-gray-100 flex flex-col sm:flex-row gap-3 sm:gap-4 bg-gray-50">
+          <div className="relative sm:flex-1 sm:max-w-md">
             <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
             <input type="text" placeholder="Tìm theo mã chuyến..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
           </div>
@@ -67,7 +67,7 @@ export default function AdminTripsPage() {
         </div>
 
         <div className="flex-1 overflow-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="admin-table w-full text-left border-collapse">
             <thead className="bg-white sticky top-0 shadow-sm">
               <tr className="text-[11px] font-bold text-gray-400 uppercase tracking-wider border-b border-gray-200">
                 <th className="p-4">Mã chuyến</th>
@@ -79,26 +79,26 @@ export default function AdminTripsPage() {
             <tbody className="divide-y divide-gray-100">
               {filteredTrips.map((t) => (
                 <tr key={t.id} className="hover:bg-gray-50/50 transition">
-                  <td className="p-4">
+                  <td className="p-4" data-label="Mã chuyến">
                     <div className="flex items-center gap-3">
                       <div className="bg-emerald-50 p-2 rounded-lg text-emerald-600"><TrainFront size={18}/></div>
                       <span className="font-bold text-gray-900">{t.trip_code}</span>
                     </div>
                   </td>
-                  <td className="p-4">
-                    <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
+                  <td className="p-4" data-label="Tuyến & chiều">
+                    <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-gray-700">
                       <span className="px-2 py-0.5 bg-gray-100 rounded text-xs">Tuyến 3.1</span>
                       <ArrowRight size={14} className="text-gray-400" />
                       {t.direction === 'OUTBOUND' ? <span className="text-emerald-600 font-bold">Lượt đi</span> : <span className="text-amber-600 font-bold">Lượt về</span>}
                     </div>
                   </td>
-                  <td className="p-4">
+                  <td className="p-4" data-label="Khởi hành">
                     <div className="flex items-center gap-2 text-sm text-gray-600">
                       <Calendar size={14} className="text-gray-400" />
                       {t.departure_time}
                     </div>
                   </td>
-                  <td className="p-4">
+                  <td className="p-4" data-label="Trạng thái">
                     <span className={`px-2.5 py-1 text-[11px] font-bold rounded-full ${
                       t.status === 'COMPLETED' ? 'bg-gray-100 text-gray-600' :
                       t.status === 'RUNNING' ? 'bg-emerald-100 text-emerald-700' : 'bg-emerald-100 text-emerald-700'
@@ -116,7 +116,7 @@ export default function AdminTripsPage() {
       {/* MODAL TẠO CHUYẾN MỚI */}
       {showForm && (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[90dvh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200">
             <div className="p-5 border-b border-gray-100 flex justify-between items-center bg-gray-50">
               <h3 className="font-bold text-gray-900">Tạo chuyến tàu mới</h3>
               <button onClick={() => setShowForm(false)} className="text-gray-400 hover:text-gray-600 p-1"><X size={20}/></button>

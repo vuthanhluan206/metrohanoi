@@ -123,7 +123,7 @@ export default function StationDetailPage() {
                 {groupedTimes.sang.length > 0 && (
                   <div>
                     <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Buổi Sáng (05:00 - 11:59)</h4>
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="grid grid-cols-[repeat(auto-fill,minmax(3.75rem,1fr))] gap-2">
                       {groupedTimes.sang.map((time, idx) => (
                         <div key={idx} className="p-2 rounded-xl text-center text-xs font-bold border bg-gray-50 text-emerald-700 border-gray-100">{time}</div>
                       ))}
@@ -134,7 +134,7 @@ export default function StationDetailPage() {
                 {groupedTimes.chieu.length > 0 && (
                   <div>
                     <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Buổi Chiều (12:00 - 17:59)</h4>
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="grid grid-cols-[repeat(auto-fill,minmax(3.75rem,1fr))] gap-2">
                       {groupedTimes.chieu.map((time, idx) => (
                         <div key={idx} className="p-2 rounded-xl text-center text-xs font-bold border bg-gray-50 text-emerald-700 border-gray-100">{time}</div>
                       ))}
@@ -145,7 +145,7 @@ export default function StationDetailPage() {
                 {groupedTimes.toi.length > 0 && (
                   <div>
                     <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Buổi Tối (18:00 - 23:59)</h4>
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="grid grid-cols-[repeat(auto-fill,minmax(3.75rem,1fr))] gap-2">
                       {groupedTimes.toi.map((time, idx) => (
                         <div key={idx} className="p-2 rounded-xl text-center text-xs font-bold border bg-gray-50 text-emerald-700 border-gray-100">{time}</div>
                       ))}

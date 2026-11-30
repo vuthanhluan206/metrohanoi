@@ -61,7 +61,7 @@ export default function Register() {
 
   return (
     <div className="min-h-dvh bg-gray-200 flex justify-center items-center">
-      <div className="w-full max-w-md sm:my-8 sm:rounded-3xl min-h-dvh sm:min-h-0 bg-primary flex flex-col justify-center px-6 relative overflow-hidden shadow-2xl py-8">
+      <div className="w-full max-w-md sm:my-8 sm:rounded-3xl min-h-dvh sm:min-h-0 bg-primary flex flex-col justify-center px-3 min-[360px]:px-6 relative overflow-hidden shadow-2xl py-8">
 
         {/* Đốm sáng trang trí */}
         <div className="absolute top-[-10%] right-[-20%] w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
@@ -77,7 +77,7 @@ export default function Register() {
         </div>
 
         {/* Form Đăng ký */}
-        <div className="bg-white rounded-3xl p-6 shadow-2xl z-10">
+        <div className="bg-white rounded-3xl p-4 min-[360px]:p-6 shadow-2xl z-10">
           <form onSubmit={handleRegister} className="space-y-3.5">
             {errorMsg && (
               <div className="bg-red-100 text-red-600 p-2.5 rounded-xl text-xs font-medium text-center">

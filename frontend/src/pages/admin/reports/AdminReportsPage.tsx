@@ -53,27 +53,27 @@ export default function AdminReportsPage() {
   }, [fromDate, groupBy, lineId, ticketTypeId, toDate, refreshKey]);
 
   return (
-    <div className="p-6 max-w-6xl mx-auto">
+    <div className="max-w-6xl mx-auto">
       <h2 className="text-2xl font-bold mb-6 text-gray-800">Thống kê & Báo cáo doanh thu</h2>
 
-      <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-6 flex flex-wrap gap-4 items-end">
+      <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-6 grid grid-cols-1 sm:grid-cols-2 xl:flex xl:flex-wrap gap-4 items-end">
 
         <div>
            <label className="block text-xs font-bold text-gray-600 mb-1">Từ ngày</label>
            <input type="date" value={fromDate} onChange={e => setFromDate(e.target.value)}
-             className="border border-gray-200 p-2 rounded-lg text-sm font-medium outline-none focus:border-emerald-500"/>
+             className="w-full border border-gray-200 p-2 rounded-lg text-sm font-medium outline-none focus:border-emerald-500"/>
         </div>
 
         <div>
            <label className="block text-xs font-bold text-gray-600 mb-1">Đến ngày</label>
            <input type="date" value={toDate} onChange={e => setToDate(e.target.value)}
-             className="border border-gray-200 p-2 rounded-lg text-sm font-medium outline-none focus:border-emerald-500"/>
+             className="w-full border border-gray-200 p-2 rounded-lg text-sm font-medium outline-none focus:border-emerald-500"/>
         </div>
 
         <div>
           <label className="block text-xs font-bold text-gray-600 mb-1">Lọc Tuyến tàu</label>
           <select value={lineId} onChange={e => setLineId(e.target.value)}
-            className="border border-gray-200 p-2 rounded-lg text-sm font-medium min-w-35 outline-none focus:border-emerald-500">
+            className="w-full border border-gray-200 p-2 rounded-lg text-sm font-medium min-w-35 outline-none focus:border-emerald-500">
             <option value="">Tất cả các tuyến</option>
             <option value="1">Cát Linh - Hà Đông</option>
             <option value="2">Nhổn - Ga Hà Nội</option>
@@ -83,7 +83,7 @@ export default function AdminReportsPage() {
         <div>
           <label className="block text-xs font-bold text-gray-600 mb-1">Lọc Loại vé</label>
           <select value={ticketTypeId} onChange={e => setTicketTypeId(e.target.value)}
-            className="border border-gray-200 p-2 rounded-lg text-sm font-medium min-w-35 outline-none focus:border-emerald-500">
+            className="w-full border border-gray-200 p-2 rounded-lg text-sm font-medium min-w-35 outline-none focus:border-emerald-500">
             <option value="">Tất cả loại vé</option>
             <option value="1">Vé lượt</option>
             <option value="2">Vé ngày</option>
@@ -91,11 +91,11 @@ export default function AdminReportsPage() {
           </select>
         </div>
 
-        <div className="ml-auto flex gap-3">
-          <div>
+        <div className="flex flex-wrap items-end gap-3 sm:col-span-2 xl:ml-auto">
+          <div className="flex-1 min-w-40">
             <label className="block text-xs font-bold text-gray-600 mb-1">Nhóm hiển thị</label>
             <select value={groupBy} onChange={(e) => setGroupBy(e.target.value as ReportGroupBy)}
-              className="border border-emerald-300 bg-emerald-50 p-2 rounded-lg text-sm font-bold text-emerald-700 outline-none">
+              className="w-full border border-emerald-300 bg-emerald-50 p-2 rounded-lg text-sm font-bold text-emerald-700 outline-none">
               <option value="day">Theo ngày</option>
               <option value="line">Theo tuyến tàu</option>
               <option value="ticket_type">Theo loại vé</option>
@@ -112,8 +112,8 @@ export default function AdminReportsPage() {
       {loading ? (
         <p className="text-center text-gray-500 py-8">Đang tính toán số liệu...</p>
       ) : (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-          <table className="w-full text-left border-collapse">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
+          <table className="admin-table w-full text-left border-collapse">
             <thead>
               <tr className="bg-gray-50 border-b border-gray-100 text-xs font-bold text-gray-500 uppercase">
                 <th className="p-4">Tiêu chí phân tích</th>
@@ -129,9 +129,9 @@ export default function AdminReportsPage() {
               ) : (
                 reports.map((item, index) => (
                   <tr key={index} className="hover:bg-gray-50 transition-colors">
-                    <td className="p-4 font-bold text-gray-800">{item.label}</td>
-                    <td className="p-4 text-center font-semibold text-emerald-600">{item.tickets_sold} vé</td>
-                    <td className="p-4 text-right font-bold text-emerald-600">
+                    <td className="p-4 font-bold text-gray-800" data-label="Tiêu chí">{item.label}</td>
+                    <td className="p-4 text-center font-semibold text-emerald-600" data-label="Số lượng">{item.tickets_sold} vé</td>
+                    <td className="p-4 text-right font-bold text-emerald-600" data-label="Doanh thu">
                       {Number(item.revenue).toLocaleString('vi-VN')} đ
                     </td>
                   </tr>

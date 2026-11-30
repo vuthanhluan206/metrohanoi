@@ -55,7 +55,7 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-4xl bg-white rounded-[2rem] shadow-2xl overflow-hidden flex flex-col md:flex-row border border-gray-100">
 
         {/* Nửa bên trái: Nhận diện thương hiệu */}
-        <div className="md:w-5/12 bg-linear-to-br from-emerald-700 to-teal-950 p-10 flex flex-col justify-between text-white relative overflow-hidden">
+        <div className="md:w-5/12 bg-linear-to-br from-emerald-700 to-teal-950 p-6 md:p-8 lg:p-10 flex flex-col justify-between text-white relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500 rounded-full blur-3xl opacity-50 -mr-20 -mt-20"></div>
 
           <div className="relative z-10 flex items-center gap-3">
@@ -68,20 +68,20 @@ export default function AdminLoginPage() {
             </div>
           </div>
 
-          <div className="relative z-10 mt-16 mb-8">
-            <h2 className="text-3xl font-bold mb-4 leading-tight">Cổng Quản Trị<br/>Nội Bộ</h2>
+          <div className="relative z-10 mt-6 md:mt-16 md:mb-8">
+            <h2 className="text-2xl md:text-3xl font-bold mb-2 md:mb-4 leading-tight">Cổng Quản Trị<br/>Nội Bộ</h2>
             <p className="text-emerald-100 text-sm font-medium leading-relaxed">
               Môi trường làm việc an toàn dành riêng cho nhân viên và ban quản lý vận hành đường sắt đô thị Hà Nội.
             </p>
           </div>
 
-          <div className="relative z-10 text-xs text-emerald-200 font-medium">
+          <div className="relative z-10 hidden md:block text-xs text-emerald-200 font-medium">
             &copy; 2026 Hanoi Metro Co., Ltd
           </div>
         </div>
 
         {/* Nửa bên phải: Form đăng nhập */}
-        <div className="md:w-7/12 px-2 min-[360px]:px-4 sm:px-10 md:px-14 py-10 md:py-14 bg-white flex flex-col justify-center">
+        <div className="md:w-7/12 px-2 min-[360px]:px-4 sm:px-10 md:px-8 lg:px-14 py-8 md:py-14 bg-white flex flex-col justify-center">
           <div className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-bold mb-4 border border-amber-200">
               <ShieldCheck size={14} /> Chế độ bảo mật cao

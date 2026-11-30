@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { adminApi } from '../../../api/admin.api';
-import { CheckCircle, XCircle, Clock, ShieldAlert, ArrowLeft } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { CheckCircle, XCircle, Clock } from 'lucide-react';
 
 interface PriorityApplication {
   id: number;
@@ -13,7 +12,6 @@ interface PriorityApplication {
 }
 
 export default function AdminPriorityPage() {
-  const navigate = useNavigate();
   const [applications, setApplications] = useState<PriorityApplication[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -86,30 +84,20 @@ export default function AdminPriorityPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col font-sans">
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-xs">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center gap-4">
-          <button onClick={() => navigate('/admin/dashboard')} className="p-2 hover:bg-gray-100 rounded-full cursor-pointer">
-            <ArrowLeft size={24} className="text-gray-600" />
-          </button>
-          <div className="bg-amber-500 p-2.5 rounded-xl text-white shadow-md">
-            <ShieldAlert size={24} />
-          </div>
-          <div>
-            <h1 className="text-xl font-black text-gray-900 tracking-tight">Duyệt Hồ Sơ Ưu Tiên</h1>
-            <p className="text-xs text-gray-500 mt-0.5">Quản lý và xét duyệt giấy tờ ưu tiên của hành khách</p>
-          </div>
-        </div>
-      </header>
+    <div className="font-sans">
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold text-gray-900">Duyệt Hồ Sơ Ưu Tiên</h2>
+        <p className="text-sm text-gray-500 mt-1">Quản lý và xét duyệt giấy tờ ưu tiên của hành khách</p>
+      </div>
 
-      <main className="max-w-7xl mx-auto px-6 py-8 w-full flex-1">
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+      <div>
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-x-auto">
           {loading ? (
             <div className="p-10 text-center text-gray-500">Đang tải dữ liệu...</div>
           ) : applications.length === 0 ? (
             <div className="p-10 text-center text-gray-500">Chưa có hồ sơ ưu tiên nào cần duyệt.</div>
           ) : (
-            <table className="w-full text-left border-collapse">
+            <table className="admin-table w-full text-left border-collapse">
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-200 text-xs text-gray-500 uppercase">
                   <th className="p-4 font-bold">Khách hàng</th>
@@ -122,22 +110,22 @@ export default function AdminPriorityPage() {
               <tbody>
                 {applications.map((app) => (
                   <tr key={app.id} className="border-b border-gray-100 hover:bg-gray-50/50">
-                    <td className="p-4">
-                      <p className="font-bold text-gray-900">{app.passenger_name}</p>
-                      <p className="text-xs text-gray-500">{app.phone}</p>
+                    <td className="p-4" data-label="Khách hàng">
+                      <div><p className="font-bold text-gray-900">{app.passenger_name}</p>
+                      <p className="text-xs text-gray-500">{app.phone}</p></div>
                     </td>
-                    <td className="p-4">
+                    <td className="p-4" data-label="Đối tượng">
                       <span className="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-md">
                         {app.reason}
                       </span>
                     </td>
-                    <td className="p-4 text-sm text-gray-600">
+                    <td className="p-4 text-sm text-gray-600" data-label="Ngày gửi">
                       {new Date(app.created_at).toLocaleDateString('vi-VN')}
                     </td>
-                    <td className="p-4">
+                    <td className="p-4" data-label="Trạng thái">
                       {getStatusBadge(app.status)}
                     </td>
-                    <td className="p-4 text-center">
+                    <td className="p-4 text-center" data-label="Thao tác">
                       {app.status === 'PENDING' && (
                         <div className="flex justify-center gap-2">
                           <button onClick={() => handleAction(app.id, 'APPROVED')} className="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-lg hover:bg-emerald-700 cursor-pointer">
@@ -155,7 +143,7 @@ export default function AdminPriorityPage() {
             </table>
           )}
         </div>
-      </main>
+      </div>
     </div>
   );
 }

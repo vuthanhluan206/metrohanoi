@@ -55,12 +55,12 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm font-medium text-gray-500">Tổng quan</p>
           <h1 className="text-2xl font-bold text-gray-900">Dashboard vận hành</h1>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => navigate('/admin/scan-qr')}
@@ -74,13 +74,13 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {statsCards.map(({ label, value, icon: Icon, accent }) => (
           <div key={label} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
-              <div>
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
                 <p className="text-sm text-gray-500">{label}</p>
-                <p className="mt-2 text-2xl font-bold text-gray-900">{value}</p>
+                <p className="mt-2 text-2xl font-bold text-gray-900 break-words">{value}</p>
               </div>
               <div className={`rounded-xl p-3 ${accent}`}><Icon size={20} /></div>
             </div>
@@ -89,14 +89,14 @@ export default function AdminDashboardPage() {
       </div>
 
       <div>
-        <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm min-h-[450px] flex flex-col">
+        <div className="rounded-2xl border border-gray-100 bg-white p-3 sm:p-4 shadow-sm min-h-[450px] flex flex-col">
           {/* Header chứa nút Chọn tuyến */}
-          <div className="flex items-center justify-between mb-4 border-b pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 border-b pb-3">
             <h3 className="font-bold text-gray-800">Bản đồ Live Tracking</h3>
             <select
               value={selectedLineId}
               onChange={(e) => setSelectedLineId(e.target.value)}
-              className="p-2 border-2 border-emerald-100 rounded-lg text-sm bg-emerald-50/50 outline-none font-bold text-emerald-700 cursor-pointer hover:bg-emerald-100 transition-colors"
+              className="w-full sm:w-auto p-2 border-2 border-emerald-100 rounded-lg text-sm bg-emerald-50/50 outline-none font-bold text-emerald-700 cursor-pointer hover:bg-emerald-100 transition-colors"
             >
               {METRO_LINES.map(line => (
                 <option key={line.id} value={line.id}>
@@ -107,7 +107,7 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Bản đồ động */}
-          <div className="flex-1 relative">
+          <div className="flex-1 relative min-w-0">
             <InteractiveMetroMap
               stations={stationsData}
               trains={realTrains}

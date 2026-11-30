@@ -158,7 +158,7 @@ export default function BuyTicketPage() {
 
   return (
     <div className="min-h-dvh bg-gray-50 flex justify-center">
-      <div className="w-full max-w-3xl lg:max-w-5xl bg-white min-h-dvh flex flex-col relative pb-28 shadow-xl">
+      <div className="w-full max-w-3xl lg:max-w-5xl bg-white min-h-dvh flex flex-col relative pb-40 shadow-xl">
 
         {/* Header */}
         <div className="px-4 py-4 flex items-center gap-3 sticky top-0 z-10 bg-white border-b border-gray-100">
@@ -263,12 +263,12 @@ export default function BuyTicketPage() {
                 <div
                   key={ticket.id}
                   onClick={() => setSelectedTicketTypeId(ticket.id)}
-                  className={`p-4 rounded-xl border-2 transition cursor-pointer flex justify-between items-center ${
+                  className={`p-4 rounded-xl border-2 transition cursor-pointer flex justify-between items-center gap-3 ${
                     currentTicket?.id === ticket.id ? 'border-emerald-500 bg-emerald-50' : 'border-gray-100 bg-white hover:border-gray-200'
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <div className={`p-2 rounded-lg ${currentTicket?.id === ticket.id ? 'bg-emerald-500 text-white' : 'bg-gray-100 text-gray-400'}`}>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className={`shrink-0 p-2 rounded-lg ${currentTicket?.id === ticket.id ? 'bg-emerald-500 text-white' : 'bg-gray-100 text-gray-400'}`}>
                       <Ticket size={20} />
                     </div>
                     <div>
@@ -278,7 +278,7 @@ export default function BuyTicketPage() {
                       <p className="text-[11px] text-gray-500 mt-0.5 max-w-50 leading-tight">{`Có giá trị ${ticket.valid_days} ngày kể từ lúc mua`}</p>
                     </div>
                   </div>
-                  <p className="text-sm font-black text-gray-900">{`${Number(ticket.price).toLocaleString('vi-VN')} đ`}</p>
+                  <p className="shrink-0 whitespace-nowrap text-sm font-black text-gray-900">{`${Number(ticket.price).toLocaleString('vi-VN')} đ`}</p>
                 </div>
               ))}
             </div>
