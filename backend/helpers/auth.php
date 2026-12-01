@@ -38,6 +38,9 @@ function require_login(): int
 function require_admin(): int
 {
     $userId = require_login();
+    if (($_SESSION['login_context'] ?? '') !== 'admin') {
+        respond(false, 'Vui lòng đăng nhập tại cổng quản trị.', null, 403);
+    }
     require_once __DIR__ . '/../config/database.php';
     global $conn;
     $stmt = $conn->prepare('SELECT role FROM users WHERE id=?');

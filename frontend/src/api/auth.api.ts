@@ -4,7 +4,7 @@ export const authApi = {
   register: (data: { fullname: string; phone: string; password: string }) =>
     axiosInstance.post('/auth/register.php', data),
   getTurnstileConfig: () => axiosInstance.get('/auth/turnstile.php'),
-  login: (data: { phone: string; password: string; turnstile_token: string }) =>
+  login: (data: { phone: string; password: string; turnstile_token: string; login_context?: 'user' | 'admin' }) =>
     axiosInstance.post('/auth/login.php', data),
   logout: () => axiosInstance.post('/auth/logout.php'),
   getProfile: () => axiosInstance.get('/auth/profile.php'),

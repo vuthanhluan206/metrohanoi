@@ -21,6 +21,10 @@ foreach (['phone', 'password'] as $field) {
 
 $phone = trim($input['phone']);
 $userPassword = $input['password'];
+$loginContext = $input['login_context'] ?? 'user';
+if (!in_array($loginContext, ['user', 'admin'], true)) {
+    respond(false, 'Cổng đăng nhập không hợp lệ.', null, 400);
+}
 
 if (!preg_match('/^0[0-9]{9}$/', $phone)) {
     respond(false, 'Số điện thoại không hợp lệ.', null, 400);
@@ -66,6 +70,10 @@ try {
         );
     }
 
+    if ($loginContext === 'admin' && $user['role'] !== 'ADMIN') {
+        respond(false, 'Tài khoản không có quyền quản trị.', null, 403);
+    }
+
     start_session();
 
     // Tạo ID session mới sau khi đăng nhập.
@@ -73,6 +81,7 @@ try {
 
     $_SESSION = [];
     $_SESSION['user_id'] = (int) $user['id'];
+    $_SESSION['login_context'] = $loginContext;
 
     // THÊM: Lấy ID phiên làm việc hiện tại để làm Token
     $token = session_id();
@@ -85,6 +94,7 @@ try {
         'fullname' => $user['fullname'],
         'phone' => $user['phone'],
         'role' => $user['role'],
+        'login_context' => $loginContext,
         'csrf_token' => csrf_token(),
         'token' => $token // THÊM DÒNG NÀY: Trả token về cho React
     ]

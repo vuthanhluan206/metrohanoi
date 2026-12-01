@@ -20,7 +20,7 @@ export default function AdminLoginPage() {
     setError('');
 
     try {
-      const res = await authApi.login({ phone, password, turnstile_token: turnstileToken });
+      const res = await authApi.login({ phone, password, turnstile_token: turnstileToken, login_context: 'admin' });
 
       // Lấy data từ res.data.data thay vì res.data.user
       const userData = res.data.data;

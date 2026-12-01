@@ -43,14 +43,14 @@ const ProtectedRoute = ({ children }: { children: ReactNode }) => {
 const AdminProtectedRoute = ({ children }: { children: ReactNode }) => {
   const userStr = localStorage.getItem('user');
 
-  if (!userStr) {
+  if (!userStr || !localStorage.getItem('token')) {
     return <Navigate to="/admin/login" replace />;
   }
 
   let isAdmin = false;
   try {
     const user = JSON.parse(userStr);
-    isAdmin = Boolean(user && user.role === 'ADMIN');
+    isAdmin = Boolean(user && user.role === 'ADMIN' && user.login_context === 'admin');
   } catch (error) {
     console.error("Lỗi đọc dữ liệu user:", error);
   }
